@@ -1,0 +1,32 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import VideoEmbed from './VideoEmbed.astro';
+import { RESOURCE_TYPE_LABELS, type Resource } from '../lib/content';
+
+interface Props {
+  resource: Resource;
+  headingLevel?: 'h2' | 'h3';
+}
+const { resource, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, type, url, youtubeId, year, description } = resource.data;
+const typeLabel = RESOURCE_TYPE_LABELS[type];
+const external = youtubeId ? 'Watch on YouTube' : 'Open resource';
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-md border border-line bg-white">
+  {youtubeId && <VideoEmbed youtubeId={youtubeId} title={title} label={`Quality Week ${year}`} />}
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-xs font-medium tracking-wide text-brand-ink uppercase">
+      {typeLabel} · {year}
+    </p>
+    <Heading class="mt-2 font-display text-lg leading-snug font-semibold">{title}</Heading>
+    {description && <p class="mt-2 text-sm leading-relaxed text-ink-soft">{description}</p>}
+    <p class="mt-auto pt-4">
+      <a href={url} rel="noopener" class="link inline-flex min-h-6 items-center gap-1 text-sm">
+        {external}
+        <span class="sr-only">: {title}</span>
+        <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </p>
+  </div>
+</article>

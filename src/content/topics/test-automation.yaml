@@ -1,0 +1,4 @@
+name: Test Automation
+description: Frameworks, tooling and engineering habits that keep automated checks fast, stable and trusted.
+icon: workflow
+order: 2

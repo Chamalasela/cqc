@@ -1,0 +1,62 @@
+---
+/**
+ * Page section with a consistent rhythm. `tone` alternates dark night and
+ * light backgrounds; focus rings and text colours adapt automatically.
+ */
+interface Props {
+  tone?: 'paper' | 'white' | 'mist' | 'night' | 'navy';
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+  /** Heading level for the section title. */
+  level?: 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  tone = 'paper',
+  eyebrow,
+  title,
+  lead,
+  id,
+  level: Heading = 'h2',
+  class: extra,
+} = Astro.props;
+const dark = tone === 'night' || tone === 'navy';
+const bg = {
+  paper: 'bg-paper',
+  white: 'bg-white',
+  mist: 'bg-mist',
+  night: 'bg-night',
+  navy: 'bg-navy',
+}[tone];
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={title ? headingId : undefined}
+  class:list={[bg, dark ? 'text-white' : 'on-light text-ink', 'py-20 sm:py-28', extra]}
+>
+  <div class="container-page">
+    {(eyebrow || title || lead) && (
+      <header class="mb-12 max-w-3xl sm:mb-16">
+        {eyebrow && (
+          <p class:list={['eyebrow mb-4', dark ? 'text-mint' : 'text-brand-ink']}>{eyebrow}</p>
+        )}
+        {title && (
+          <Heading id={headingId} class="text-3xl leading-[1.1] font-semibold sm:text-5xl">
+            {title}
+          </Heading>
+        )}
+        {lead && (
+          <p class:list={['mt-5 text-lg leading-relaxed', dark ? 'text-haze' : 'text-ink-soft']}>
+            {lead}
+          </p>
+        )}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

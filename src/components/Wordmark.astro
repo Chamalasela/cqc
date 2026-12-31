@@ -1,0 +1,32 @@
+---
+/**
+ * The CQC logo badge with the community name beside it.
+ * The badge is generated from the supplied artwork by `npm run logo`
+ * (see scripts/prepare-logo.mjs). It is decorative here because the name
+ * follows as text.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/cqc-logo.png';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+const { tone = 'light' } = Astro.props;
+const text = tone === 'light' ? 'text-white' : 'text-night';
+---
+
+<span class:list={['inline-flex items-center gap-3', text]}>
+  <Image
+    src={logo}
+    alt=""
+    height={96}
+    width={85}
+    loading="eager"
+    class="h-12 w-auto shrink-0"
+    data-logo
+  />
+  <span class="font-display text-base leading-tight font-semibold tracking-tight">
+    <span class="block">Colombo</span>
+    <span class="block">Quality Camp</span>
+  </span>
+</span>

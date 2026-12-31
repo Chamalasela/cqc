@@ -1,0 +1,25 @@
+---
+/** Days-to-go counter. Rendered only when an edition has a confirmed future start date. */
+interface Props {
+  /** ISO timestamp of the start. */
+  start: string;
+}
+const { start } = Astro.props;
+---
+
+<p class="font-display text-lg text-haze" data-countdown={start} hidden>
+  <span class="text-4xl font-semibold text-white" data-countdown-days></span>
+  <span data-countdown-label></span>
+</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const start = new Date(el.dataset.countdown ?? '').getTime();
+    const days = Math.ceil((start - Date.now()) / 86_400_000);
+    if (!Number.isFinite(days) || days <= 0) return;
+    el.querySelector('[data-countdown-days]')!.textContent = String(days);
+    el.querySelector('[data-countdown-label]')!.textContent =
+      days === 1 ? ' day to go' : ' days to go';
+    el.hidden = false;
+  });
+</script>

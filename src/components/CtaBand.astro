@@ -1,0 +1,37 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Mail from '@lucide/astro/icons/mail';
+import { getSite } from '../lib/content';
+
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const site = await getSite();
+const {
+  title = 'There is a place for you in this community.',
+  lead = 'Attend an event, share what you have learned, propose a talk, volunteer, or simply say hello.',
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="cta-heading">
+  <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-page grid gap-10 py-20 sm:py-24 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+    <div>
+      <p class="eyebrow mb-4 text-mint">Join in</p>
+      <h2 id="cta-heading" class="max-w-2xl text-3xl leading-[1.1] font-semibold sm:text-5xl">
+        {title}
+      </h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-haze">{lead}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+      <a href="/get-involved" class="btn btn-mint">
+        Get involved <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a href={`mailto:${site.email}`} class="btn btn-outline-light break-all">
+        <Mail class="h-4 w-4 shrink-0" aria-hidden="true" />
+        {site.email}
+      </a>
+    </div>
+  </div>
+</section>

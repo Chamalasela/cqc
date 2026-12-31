@@ -1,0 +1,39 @@
+---
+import NetworkMotif from './NetworkMotif.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  breadcrumbs?: { href: string; label: string }[];
+}
+const { eyebrow, title, lead, breadcrumbs = [] } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-night text-white">
+  <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+  <NetworkMotif class="absolute top-0 -right-24 -z-10 hidden h-full w-auto opacity-60 md:block" />
+  <div class="container-page py-16 sm:py-24">
+    {breadcrumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-6 text-sm text-haze">
+        <ol class="flex flex-wrap items-center gap-2">
+          {breadcrumbs.map((crumb) => (
+            <li class="flex items-center gap-2">
+              <a
+                href={crumb.href}
+                class="inline-flex min-h-6 items-center underline-offset-4 hover:text-mint hover:underline"
+              >
+                {crumb.label}
+              </a>
+              <span aria-hidden="true">/</span>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow mb-4 text-mint">{eyebrow}</p>}
+    <h1 class="max-w-4xl text-4xl leading-[1.05] font-semibold sm:text-6xl">{title}</h1>
+    {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-haze sm:text-xl">{lead}</p>}
+    <slot />
+  </div>
+</section>

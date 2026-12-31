@@ -1,0 +1,10 @@
+name: 'Chatura Bashika'
+locality: local
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Senior Software Engineer'
+    organization: '99x'
+    subject: 'Playwright fixtures'
+    topics:
+      - test-automation

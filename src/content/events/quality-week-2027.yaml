@@ -1,0 +1,11 @@
+title: Quality Week 2027
+type: conference
+description: >-
+  The next edition of the annual Quality Week conference, exploring the future of
+  software quality in the AI era. Dates and registration details are still to be
+  announced.
+# Add startDate / endDate / startTime / endTime once confirmed — the calendar
+# download and "upcoming" logic then work automatically and `upcoming` can be removed.
+upcoming: true
+registrationStatus: not-open
+edition: '2027'

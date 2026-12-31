@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventCard from '../../components/EventCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterSelect from '../../components/FilterSelect.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { eventTypes } from '../../content.config';
+import { EVENT_TYPE_LABELS, getEvents, getSite } from '../../lib/content';
+
+const site = await getSite();
+const { upcoming, past } = await getEvents();
+const total = upcoming.length + past.length;
+const typeOptions = eventTypes.map((t) => ({ value: t, label: EVENT_TYPE_LABELS[t] }));
+---
+
+<BaseLayout
+  title="Events"
+  description="Upcoming and past Colombo Quality Camp events: conferences, knowledge sharing sessions, webinars, workshops, community meetups and technical training sessions."
+>
+  <PageHero
+    eyebrow="Events"
+    title="Learn together, in the open."
+    lead="Quality Week, knowledge sharing sessions, webinars, workshops, meetups and training organized by the community."
+  />
+
+  <div class="on-light bg-paper py-14 sm:py-20" data-filter data-filter-noun="events">
+    <div class="container-page">
+      <form
+        class="grid gap-4 rounded-md border border-line bg-white p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+        role="search"
+        aria-label="Filter events"
+        onsubmit="return false"
+      >
+        <FilterSelect
+          name="when"
+          label="Show"
+          allLabel="Upcoming and past events"
+          options={[
+            { value: 'upcoming', label: 'Upcoming events' },
+            { value: 'past', label: 'Past events' },
+          ]}
+        />
+        <FilterSelect
+          name="type"
+          label="Event type"
+          allLabel="All event types"
+          options={typeOptions}
+        />
+        <button type="button" class="btn btn-outline-dark" data-filter-reset>
+          Clear filters
+        </button>
+      </form>
+      <p class="mt-4 text-sm text-ink-soft" role="status" aria-live="polite" data-filter-count>
+        Showing {total} of {total} events
+      </p>
+
+      <section class="mt-12" aria-labelledby="upcoming-heading" data-events="upcoming">
+        <h2 id="upcoming-heading" class="text-3xl font-semibold sm:text-4xl">
+          Upcoming events
+        </h2>
+        {upcoming.length > 0 ? (
+          <ul class="mt-8 space-y-5">
+            {upcoming.map((event) => (
+              <li data-filter-item data-when="upcoming" data-type={event.data.type}>
+                <EventCard event={event} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="mt-8">
+            <EmptyState title="No upcoming events have been published yet" data-empty="upcoming">
+              <p>
+                New events are announced on our{' '}
+                <a href={site.announcementsUrl} rel="noopener" class="link">
+                  LinkedIn page
+                </a>
+                . Check back soon.
+              </p>
+            </EmptyState>
+          </div>
+        )}
+      </section>
+
+      <section class="mt-20" aria-labelledby="past-heading" data-events="past">
+        <h2 id="past-heading" class="text-3xl font-semibold sm:text-4xl">
+          Past events
+        </h2>
+        {past.length > 0 ? (
+          <ul class="mt-8 space-y-5">
+            {past.map((event) => (
+              <li data-filter-item data-when="past" data-type={event.data.type}>
+                <EventCard event={event} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="mt-8">
+            <EmptyState title="No past events are listed yet" data-empty="past">
+              <p>The archive will grow as events take place.</p>
+            </EmptyState>
+          </div>
+        )}
+      </section>
+
+      <div class="mt-12" data-filter-empty hidden>
+        <EmptyState title="No events match these filters">
+          <p>
+            Nothing of that kind has been published yet. New events are announced on our{' '}
+            <a href={site.announcementsUrl} rel="noopener" class="link">
+              LinkedIn page
+            </a>
+            .
+          </p>
+          <p class="mt-5">
+            <button type="button" class="btn btn-night" data-filter-reset>
+              Clear filters
+            </button>
+          </p>
+        </EmptyState>
+      </div>
+    </div>
+  </div>
+
+  <CtaBand
+    title="Want to host or propose an event?"
+    lead="Workshops, meetups and webinars are shaped by the people who run them. Tell us what you would like to share."
+  />
+</BaseLayout>
+
+<script>
+  import '../../scripts/filter.ts';
+</script>

@@ -1,0 +1,38 @@
+---
+/**
+ * Maps the `icon` key of a topic (src/content/topics/*.yaml) to a Lucide icon.
+ * To use a new icon, import it here and add it to the map.
+ */
+import Bot from '@lucide/astro/icons/bot';
+import Workflow from '@lucide/astro/icons/workflow';
+import BadgeCheck from '@lucide/astro/icons/badge-check';
+import Gauge from '@lucide/astro/icons/gauge';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Accessibility from '@lucide/astro/icons/circle-person-arms-spread';
+import InfinityIcon from '@lucide/astro/icons/infinity';
+import Compass from '@lucide/astro/icons/compass';
+import Route from '@lucide/astro/icons/route';
+import Sparkles from '@lucide/astro/icons/sparkles';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = 'h-6 w-6' } = Astro.props;
+
+const icons = {
+  bot: Bot,
+  workflow: Workflow,
+  'badge-check': BadgeCheck,
+  gauge: Gauge,
+  'shield-check': ShieldCheck,
+  accessibility: Accessibility,
+  infinity: InfinityIcon,
+  compass: Compass,
+  route: Route,
+} as const;
+
+const Icon = icons[name as keyof typeof icons] ?? Sparkles;
+---
+
+<Icon class={className} aria-hidden="true" />

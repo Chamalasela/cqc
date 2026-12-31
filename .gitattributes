@@ -1,0 +1,6 @@
+# Keep LF line endings on every platform so Prettier checks agree with CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

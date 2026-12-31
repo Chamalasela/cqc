@@ -1,0 +1,609 @@
+---
+/**
+ * One template for every Quality Week edition — upcoming or archived.
+ * What appears is decided by getEditionView() from the edition's data, so the
+ * page never shows registration, pricing, a countdown, an agenda or speakers
+ * unless the corresponding approved content exists.
+ */
+import type { GetStaticPaths } from 'astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import Clock from '@lucide/astro/icons/clock';
+import MonitorPlay from '@lucide/astro/icons/monitor-play';
+import MicVocal from '@lucide/astro/icons/mic-vocal';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import { getCollection, getEntries } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import NetworkMotif from '../../components/NetworkMotif.astro';
+import StageBadge from '../../components/StageBadge.astro';
+import Countdown from '../../components/Countdown.astro';
+import TopicIcon from '../../components/TopicIcon.astro';
+import SpeakerCard from '../../components/SpeakerCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import PartnerBlock from '../../components/PartnerBlock.astro';
+import EditionNav from '../../components/EditionNav.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import {
+  getEditionSpeakers,
+  getEditions,
+  getSessions,
+  getSite,
+  type Edition,
+} from '../../lib/content';
+import { formatDate, formatDateRange, formatTimeRange, timezoneLabel } from '../../lib/dates';
+import { getEditionView } from '../../lib/edition';
+import { eventSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const editions = await getEditions();
+  return editions.map((edition) => ({
+    params: { year: String(edition.data.year) },
+    props: { edition },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  edition: Edition;
+}
+
+const { edition } = Astro.props;
+const e = edition.data;
+const site = await getSite();
+
+const speakers = await getEditionSpeakers(edition);
+const sessions = await getSessions(e.year);
+const agendaItems = e.stage === 'completed' ? sessions : sessions.filter((s) => s.data.startTime);
+const view = getEditionView(e, { speakers: speakers.length, agendaItems: agendaItems.length });
+
+const topics = await getEntries(e.topics);
+const partners = await getEntries(e.partners);
+const press = (await getCollection('press'))
+  .filter((p) => p.data.year === e.year)
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+
+const sessionRows = await Promise.all(
+  agendaItems.map(async (session) => ({
+    session,
+    speakers: await getEntries(session.data.speakers),
+    recording: session.data.recording ? await getEntries([session.data.recording]) : [],
+  })),
+);
+
+const FORMAT_LABELS = {
+  virtual: 'Virtual conference',
+  'in-person': 'In person',
+  hybrid: 'Hybrid',
+} as const;
+const facts = [
+  e.startDate && {
+    icon: CalendarDays,
+    label: 'Dates',
+    value: formatDateRange(e.startDate, e.endDate),
+  },
+  e.dailyStartTime && {
+    icon: Clock,
+    label: 'Daily',
+    value: `${formatTimeRange(e.dailyStartTime, e.dailyEndTime)}, ${timezoneLabel(e.timezone)}`,
+  },
+  (e.format || e.venue) && {
+    icon: MonitorPlay,
+    label: 'Format',
+    value: [e.format && FORMAT_LABELS[e.format], e.venue].filter(Boolean).join(' · '),
+  },
+  e.speakerCounts && {
+    icon: MicVocal,
+    label: 'Speakers',
+    value: `${e.speakerCounts.international} international · ${e.speakerCounts.local} local`,
+  },
+].filter((f) => !!f);
+
+const speakerTotal = e.speakerCounts
+  ? e.speakerCounts.international + e.speakerCounts.local
+  : undefined;
+const pageUrl = new URL(`/quality-week/${e.year}`, Astro.site).href;
+const description = e.theme ? `${e.title}: ${e.theme}. ${e.summary}` : `${e.title}. ${e.summary}`;
+const schema = eventSchema(
+  {
+    name: e.title,
+    description: e.summary,
+    url: pageUrl,
+    startDate: e.startDate,
+    endDate: e.endDate,
+    startTime: e.dailyStartTime,
+    endTime: e.dailyEndTime,
+    timezone: e.timezone,
+    format: e.format,
+    venue: e.venue,
+  },
+  site.name,
+  Astro.site!.origin,
+);
+---
+
+<BaseLayout
+  title={e.theme ? `${e.title} — ${e.theme}` : e.title}
+  description={description}
+  jsonLd={schema ?? []}
+>
+  <!-- Hero -->
+  <section
+    class="relative isolate overflow-hidden bg-night text-white"
+    data-edition={e.year}
+    data-edition-stage={e.stage}
+  >
+    <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="absolute -right-40 -bottom-56 -z-10 h-[36rem] w-[36rem] rounded-full bg-royal/50 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <NetworkMotif class="absolute top-0 -right-16 -z-10 hidden h-full w-auto opacity-50 lg:block" />
+    <div class="container-page py-16 sm:py-24 lg:py-32">
+      <nav aria-label="Breadcrumb" class="mb-8 text-sm text-haze">
+        <ol class="flex items-center gap-2">
+          <li class="flex items-center gap-2">
+            <a
+              href="/quality-week"
+              class="inline-flex min-h-6 items-center underline-offset-4 hover:text-mint hover:underline"
+            >
+              Quality Week
+            </a>
+            <span aria-hidden="true">/</span>
+          </li>
+          <li aria-current="page">{e.year}</li>
+        </ol>
+      </nav>
+
+      <StageBadge stage={e.stage} />
+      <h1 class="mt-6 font-display text-6xl leading-[0.92] font-semibold sm:text-8xl lg:text-9xl">
+        Quality Week <span class="text-brand-gradient">{e.year}</span>
+      </h1>
+      {e.theme && (
+        <p
+          class="mt-6 max-w-3xl font-display text-2xl leading-snug text-mint sm:text-3xl"
+          data-edition-theme
+        >
+          {e.theme}
+        </p>
+      )}
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-haze sm:text-xl">{e.summary}</p>
+
+      {view.showCountdown && e.startDate && (
+        <div class="mt-8">
+          <Countdown start={e.startDate.toISOString()} />
+        </div>
+      )}
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-edition-actions>
+        {view.registrationLinks.map((option) => (
+          <a href={option.url} rel="noopener" class="btn btn-mint" data-register={option.audience}>
+            {option.label ?? `Register — ${option.heading}`}
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        ))}
+        {view.showCallForSpeakers && e.callForSpeakers && (
+          <a
+            href={e.callForSpeakers.url}
+            rel="noopener"
+            class="btn btn-mint"
+            data-call-for-speakers
+          >
+            Apply to speak
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        {view.isUpcoming && (
+          <a
+            href={site.announcementsUrl}
+            rel="noopener"
+            class:list={[
+              'btn',
+              view.showRegistration || view.showCallForSpeakers ? 'btn-outline-light' : 'btn-mint',
+            ]}
+          >
+            Follow official announcements
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        {view.isUpcoming && (
+          <a href="#faq" class="btn btn-outline-light">
+            Read the FAQ
+          </a>
+        )}
+        {view.isCompleted && sessionRows.some((r) => r.recording.length > 0) && (
+          <a href="#agenda" class="btn btn-mint">
+            Watch the recordings <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        {view.isCompleted && view.showSpeakers && (
+          <a href="#speakers" class="btn btn-outline-light">
+            See the speakers
+          </a>
+        )}
+      </div>
+    </div>
+
+    {facts.length > 0 && (
+      <div class="border-t border-white/10 bg-night/60">
+        <dl
+          class="container-page grid gap-x-10 gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-4"
+          data-edition-facts
+        >
+          {facts.map((fact) => (
+            <div>
+              <dt class="eyebrow flex items-center gap-2 text-xs text-mint">
+                <fact.icon class="h-4 w-4" aria-hidden="true" />
+                {fact.label}
+              </dt>
+              <dd class="mt-2 font-display text-lg font-medium">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+  </section>
+
+  <!-- Introduction -->
+  <Section
+    tone="white"
+    id="about"
+    eyebrow={view.isCompleted ? 'Looking back' : 'The conference'}
+    title={
+      view.isCompleted
+        ? `About Quality Week ${e.year}`
+        : 'Reimagining software quality for the AI era.'
+    }
+  >
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+      <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
+        {e.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+      <div class="rounded-md border border-line bg-paper p-7">
+        <h3 class="eyebrow text-brand-ink">Event status</h3>
+        <p class="mt-3 font-display text-2xl font-semibold" data-edition-status>
+          {view.statusLabel}
+        </p>
+        <ul class="mt-5 space-y-3 text-ink-soft">
+          <li>
+            <span class="font-medium text-ink">Dates:</span>{' '}
+            {e.startDate ? formatDateRange(e.startDate, e.endDate) : 'To be announced'}
+          </li>
+          <li>
+            <span class="font-medium text-ink">Theme:</span> {e.theme ?? 'To be announced'}
+          </li>
+          {view.isUpcoming && (
+            <li>
+              <span class="font-medium text-ink">Registration:</span>{' '}
+              {view.showRegistration ? 'Open' : 'Not yet open'}
+            </li>
+          )}
+          {e.days && (
+            <li>
+              <span class="font-medium text-ink">Length:</span> {e.days} days of sessions
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Subject areas -->
+  {(topics.length > 0 || e.highlights.length > 0) && (
+    <Section
+      tone="mist"
+      id="topics"
+      eyebrow={e.topicsConfirmed ? 'Subject areas' : 'Suggested subject areas'}
+      title={e.topicsConfirmed ? 'What the edition covered' : 'What we expect to explore'}
+      lead={
+        e.topicsConfirmed
+          ? undefined
+          : 'These are suggested areas based on the community’s focus. The final programme will be confirmed by the organizers.'
+      }
+    >
+      {topics.length > 0 && (
+        <ul
+          class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          data-edition-topics
+          data-confirmed={String(e.topicsConfirmed)}
+        >
+          {topics.map((topic) => (
+            <li class="flex items-center gap-4 rounded-md border border-night/10 bg-white px-5 py-4">
+              <TopicIcon name={topic.data.icon} class="h-6 w-6 shrink-0 text-brand-ink" />
+              <span class="font-display text-lg font-medium">{topic.data.name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {e.highlights.length > 0 && (
+        <div class="mt-10">
+          <h3 class="eyebrow text-brand-ink">Reported talk subjects</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {e.highlights.map((item) => (
+              <li class="tag bg-white text-sm">{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Section>
+  )}
+
+  <!-- Speakers -->
+  <Section
+    tone="paper"
+    id="speakers"
+    eyebrow="Speakers"
+    title={view.isCompleted ? `Speakers at Quality Week ${e.year}` : 'Speakers'}
+    lead={
+      view.showSpeakers && view.isCompleted
+        ? `${speakerTotal ? `The edition featured ${speakerTotal} speakers. ` : ''}${e.rosterComplete ? '' : 'This is a selection of publicly listed speakers, not a complete roster. '}Titles and organizations are shown as published at the time.`
+        : undefined
+    }
+  >
+    {view.showSpeakers ? (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-edition-speakers>
+        {speakers.map((speaker) => (
+          <li>
+            <SpeakerCard speaker={speaker} year={e.year} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <EmptyState
+        title={
+          view.isCompleted
+            ? 'Speaker details are being verified'
+            : 'The lineup has not been announced yet'
+        }
+        data-empty="speakers"
+      >
+        {view.isCompleted ? (
+          <p>
+            Speaker information for this edition will be added once it has been confirmed with the
+            organizers.
+          </p>
+        ) : (
+          <p>
+            Confirmed speakers will appear here once the organizers announce them. In the meantime
+            you can{' '}
+            <a href="/speakers" class="link">
+              browse speakers from past editions
+            </a>
+            .
+          </p>
+        )}
+      </EmptyState>
+    )}
+  </Section>
+
+  <!-- Agenda -->
+  <Section
+    tone="white"
+    id="agenda"
+    eyebrow={view.isCompleted ? 'Sessions' : 'Agenda'}
+    title={view.isCompleted ? 'Sessions and recordings' : 'Agenda'}
+  >
+    {view.showAgenda ? (
+      <ol class="border-t border-line" data-edition-agenda>
+        {sessionRows.map(({ session, speakers: sessionSpeakers, recording }) => (
+          <li class="grid gap-3 border-b border-line py-6 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-8">
+            <p class="font-display text-sm font-medium text-brand-ink">
+              {session.data.day && (
+                <span class="block text-2xl font-semibold text-night">Day {session.data.day}</span>
+              )}
+              {session.data.date && formatDate(session.data.date)}
+            </p>
+            <div>
+              <h3 class="text-xl font-semibold">{session.data.title}</h3>
+              {session.data.startTime && (
+                <p class="mt-1 text-sm text-ink-soft">
+                  {formatTimeRange(session.data.startTime, session.data.endTime)},{' '}
+                  {timezoneLabel(e.timezone)}
+                </p>
+              )}
+              {sessionSpeakers.length > 0 && (
+                <p class="mt-2 text-ink-soft">
+                  With{' '}
+                  {sessionSpeakers.map((sp, i) => (
+                    <>
+                      {i > 0 && (i === sessionSpeakers.length - 1 ? ' and ' : ', ')}
+                      <a href={`/speakers/${sp.id}`} class="link">
+                        {sp.data.name}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </div>
+            {recording.map((r) => (
+              <a
+                href={r.data.url}
+                rel="noopener"
+                class="btn btn-outline-dark min-h-11 px-4 py-2 text-sm"
+              >
+                Watch recording<span class="sr-only">: {r.data.title}</span>
+                <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            ))}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <EmptyState
+        title={
+          view.isCompleted
+            ? 'Session details are being gathered'
+            : 'The agenda has not been published yet'
+        }
+        data-empty="agenda"
+      >
+        <p>
+          {view.isCompleted
+            ? 'Session listings for this edition will be added as they are verified.'
+            : 'The schedule will appear here once sessions and times are confirmed.'}
+        </p>
+      </EmptyState>
+    )}
+    {view.isCompleted && view.showAgenda && (
+      <p class="mt-6 text-sm text-ink-soft">
+        Only sessions with verified details are listed.{' '}
+        <a href="/resources" class="link">
+          See all recordings
+        </a>
+        .
+      </p>
+    )}
+  </Section>
+
+  <!-- Registration (upcoming editions only) -->
+  {!view.isCompleted && (
+    <Section
+      tone="night"
+      id="registration"
+      eyebrow="Registration"
+      title={view.showRegistration ? 'Reserve your place' : 'Registration is not open yet'}
+    >
+      {view.showRegistration ? (
+        <div>
+          <ul class="grid gap-5 md:grid-cols-2" data-registration-options>
+            {view.registrationLinks.map((option) => (
+              <li class="flex flex-col rounded-md border border-mint/30 bg-navy p-8">
+                <h3 class="text-2xl font-semibold">{option.heading}</h3>
+                {option.priceLabel && (
+                  <p
+                    class="mt-3 font-display text-4xl font-semibold text-mint"
+                    data-price={option.price?.currency}
+                  >
+                    {option.priceLabel}
+                  </p>
+                )}
+                {option.price?.note && <p class="mt-2 text-haze">{option.price.note}</p>}
+                <p class="mt-auto pt-8">
+                  <a
+                    href={option.url}
+                    rel="noopener"
+                    class="btn btn-mint w-full"
+                    data-register={option.audience}
+                  >
+                    {option.label ?? 'Register now'}
+                    <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+          {e.registration?.note && <p class="mt-6 text-haze">{e.registration.note}</p>}
+        </div>
+      ) : (
+        <div class="max-w-2xl text-lg leading-relaxed text-haze" data-empty="registration">
+          <p>
+            Registration details, including separate links for attendees in Sri Lanka and
+            international attendees, will be published here when they are confirmed.
+          </p>
+          <p class="mt-6">
+            <a href={site.announcementsUrl} rel="noopener" class="btn btn-outline-light">
+              Follow official announcements
+              <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      )}
+    </Section>
+  )}
+
+  <!-- FAQ -->
+  {e.faqs.length > 0 && (
+    <Section tone="paper" id="faq" eyebrow="FAQ" title="Frequently asked questions">
+      <div class="max-w-3xl border-t border-line">
+        {e.faqs.map((faq) => (
+          <details class="group border-b border-line">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <ChevronDown
+                class="h-5 w-5 shrink-0 text-brand-ink transition-transform group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <p class="pb-6 text-lg leading-relaxed text-ink-soft">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <!-- Partner -->
+  {partners.length > 0 && (
+    <Section tone="white" id="partner" eyebrow="Partnership" title="Strategic partner">
+      <div class="space-y-6">
+        {partners.map((partner) => (
+          <PartnerBlock partner={partner} />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <!-- Announcements, press and sources -->
+  <Section
+    tone="mist"
+    id="links"
+    eyebrow={view.isCompleted ? 'References' : 'Stay informed'}
+    title={view.isCompleted ? 'Coverage and sources' : 'Official announcements'}
+  >
+    <div class="grid gap-10 md:grid-cols-2">
+      {e.announcements.length > 0 && (
+        <div>
+          <h3 class="text-xl font-semibold">Announcements</h3>
+          <p class="mt-2 text-ink-soft">Official updates are published by the community first.</p>
+          <ul class="mt-4 space-y-2" data-edition-announcements>
+            {e.announcements.map((item) => (
+              <li>
+                <a href={item.url} rel="noopener" class="link inline-flex items-center gap-1">
+                  {item.label} <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {press.length > 0 && (
+        <div>
+          <h3 class="text-xl font-semibold">Press coverage</h3>
+          <ul class="mt-4 space-y-4">
+            {press.map((item) => (
+              <li>
+                <a href={item.data.url} rel="noopener" class="link">
+                  {item.data.title}
+                </a>
+                <span class="block text-sm text-ink-soft">
+                  {item.data.publication}, {formatDate(item.data.date)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {view.isCompleted && e.sources.length > 0 && (
+        <div>
+          <h3 class="text-xl font-semibold">Sources for this page</h3>
+          <ul class="mt-4 space-y-2">
+            {e.sources.map((item) => (
+              <li>
+                <a href={item.url} rel="noopener" class="link inline-flex items-center gap-1">
+                  {item.label} <ArrowUpRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+    <div class="mt-14 border-t border-night/15 pt-10">
+      <h3 class="eyebrow mb-5 text-brand-ink">All editions</h3>
+      <EditionNav currentYear={e.year} />
+    </div>
+  </Section>
+
+  <CtaBand />
+</BaseLayout>

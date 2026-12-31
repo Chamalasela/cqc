@@ -1,0 +1,93 @@
+# Quality Week 2027 — the edition currently being promoted.
+#
+# HOW TO MOVE THIS EDITION FORWARD (see README → "Announce / update Quality Week"):
+#   stage: announcement        → "Coming soon" page, no dates, no registration
+#   stage: call-for-speakers   → requires callForSpeakers.url
+#   stage: registration-open   → requires registration.local and/or .international
+#   stage: in-progress         → during the event
+#   stage: completed           → becomes part of the archive
+#
+# Dates, theme, prices, agenda and speakers appear on the site ONLY when the
+# matching fields below are filled in. Do not add anything unconfirmed.
+year: 2027
+title: Quality Week 2027
+stage: announcement
+summary: >-
+  The next edition of Sri Lanka's quality engineering conference is on its way —
+  exploring the future of software quality in the AI era.
+intro:
+  - >-
+    Colombo Quality Camp has announced Quality Week 2027. The community's message for
+    the edition is "Reimagine. Redefine. Reshape." — an invitation to explore where
+    quality engineering goes next as AI rewrites the rules of software quality.
+  - >-
+    Dates, the official theme, the speaker lineup and registration details have not been
+    published yet. This page will be updated as soon as the organizers confirm them.
+
+# theme: add the official theme here once confirmed
+# startDate: 2027-02-15
+# endDate: 2027-02-19
+# dailyStartTime: "17:00"
+# dailyEndTime: "18:30"
+# format: virtual
+# days: 5
+
+topics:
+  - ai-testing
+  - test-automation
+  - quality-engineering
+  - performance-engineering
+  - security-testing
+  - accessibility-testing
+  - continuous-testing
+  - exploratory-testing
+  - test-strategy
+topicsConfirmed: false
+
+# callForSpeakers:
+#   url: https://...
+#   deadline: 2027-01-15
+
+# registration:
+#   local:
+#     url: https://...
+#     price: { amount: 2000, currency: LKR }
+#   international:
+#     url: https://...
+#     price: { amount: 10, currency: USD }
+
+faqs:
+  - question: When is Quality Week 2027?
+    answer: >-
+      The dates have not been announced yet. They will appear on this page and on the
+      Colombo Quality Camp LinkedIn page as soon as they are confirmed.
+  - question: How do I register?
+    answer: >-
+      Registration is not open yet. When it opens, registration links for attendees in
+      Sri Lanka and for international attendees will be published here.
+  - question: How much will it cost?
+    answer: >-
+      Ticket prices have not been announced. Any pricing will be listed on this page
+      when registration opens.
+  - question: Who is speaking?
+    answer: >-
+      The 2027 lineup has not been announced. You can browse speakers from previous
+      editions in the speakers directory — they are past speakers, not confirmed 2027
+      speakers.
+  - question: Can I speak at Quality Week 2027?
+    answer: >-
+      Speaker calls are announced on the Colombo Quality Camp LinkedIn page. You can
+      also email the organizers with a short outline of your talk idea.
+  - question: Will sessions be recorded?
+    answer: >-
+      Recordings of several past Quality Week days are published in the resource
+      library. Plans for 2027 recordings will be confirmed by the organizers.
+
+announcements:
+  - label: Colombo Quality Camp on LinkedIn
+    url: https://www.linkedin.com/company/colombo-quality-camp
+partners:
+  - 99x
+sources:
+  - label: CQC LinkedIn — Quality Week 2027 announcement
+    url: https://www.linkedin.com/company/colombo-quality-camp

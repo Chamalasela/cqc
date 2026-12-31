@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** Filter key; must match the data-<key> attribute on items. */
+  name: string;
+  label: string;
+  allLabel: string;
+  options: { value: string; label: string }[];
+}
+const { name, label, allLabel, options } = Astro.props;
+const id = `filter-${name}`;
+---
+
+<div class="min-w-0">
+  <label for={id} class="mb-1.5 block text-sm font-medium text-ink">
+    {label}
+  </label>
+  <select id={id} class="field" data-filter-control={name}>
+    <option value="">{allLabel}</option>
+    {options.map((o) => (
+      <option value={o.value.toLowerCase()}>{o.label}</option>
+    ))}
+  </select>
+</div>

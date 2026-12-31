@@ -1,0 +1,115 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { getSite } from '../lib/content';
+import { organizationSchema } from '../lib/schema';
+
+const site = await getSite();
+const socials = [
+  {
+    label: 'LinkedIn',
+    note: 'Official announcements and community updates',
+    url: site.social.linkedin,
+  },
+  { label: 'YouTube', note: 'Recordings of past Quality Week sessions', url: site.social.youtube },
+  { label: 'Facebook', note: 'Community page', url: site.social.facebook },
+].filter((s): s is { label: string; note: string; url: string } => !!s.url);
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Colombo Quality Camp by email at contact@colomboqualitycamp.com, or follow the community on LinkedIn and YouTube."
+  jsonLd={organizationSchema(site, Astro.site!.origin)}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Say hello."
+    lead="Questions about events, speaking, volunteering or partnerships — the organizing team reads every message."
+  />
+
+  <Section tone="white" id="contact">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 class="text-3xl font-semibold sm:text-4xl">Email the organizers</h2>
+        <p class="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
+          Email is the best way to reach us. The button opens your own mail app — nothing is sent
+          from this website.
+        </p>
+        <p class="mt-8">
+          <a
+            href={`mailto:${site.email}`}
+            class="btn btn-night max-w-full break-all"
+            data-contact-email
+          >
+            <Mail class="h-5 w-5 shrink-0" aria-hidden="true" />
+            {site.email}
+          </a>
+        </p>
+        <p class="mt-8 flex items-center gap-2 text-ink-soft">
+          <MapPin class="h-5 w-5 text-brand-ink" aria-hidden="true" />
+          {site.location}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-semibold sm:text-4xl">Follow the community</h2>
+        <ul class="mt-6 border-t border-line" data-social-links>
+          {socials.map((s) => (
+            <li class="border-b border-line">
+              <a
+                href={s.url}
+                rel="noopener"
+                class="group flex min-h-20 items-center justify-between gap-6 py-4"
+              >
+                <span>
+                  <span class="block font-display text-xl font-semibold group-hover:text-brand-ink">
+                    {s.label}
+                  </span>
+                  <span class="block text-ink-soft">{s.note}</span>
+                </span>
+                <ArrowUpRight class="h-5 w-5 shrink-0 text-brand-ink" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="mist" id="more" title="Looking for something specific?" level="h2">
+    <ul class="grid gap-4 sm:grid-cols-3">
+      {[
+        {
+          href: '/get-involved#speak',
+          title: 'Speak at an event',
+          text: 'Propose a talk for Quality Week or a community session.',
+        },
+        {
+          href: '/get-involved#partner',
+          title: 'Partner with us',
+          text: 'Support the community as an organization.',
+        },
+        {
+          href: '/events',
+          title: 'Find an event',
+          text: 'See what is coming up and what has happened.',
+        },
+      ].map((item) => (
+        <li class="relative rounded-md border border-night/10 bg-white p-6 transition-colors hover:border-brand">
+          <h3 class="text-xl font-semibold">
+            <a href={item.href} class="after:absolute after:inset-0 after:rounded-md">
+              {item.title}
+            </a>
+          </h3>
+          <p class="mt-2 text-ink-soft">{item.text}</p>
+          <ArrowRight class="mt-4 h-5 w-5 text-brand-ink" aria-hidden="true" />
+        </li>
+      ))}
+    </ul>
+  </Section>
+</BaseLayout>

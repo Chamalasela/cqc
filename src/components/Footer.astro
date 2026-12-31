@@ -1,0 +1,111 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Wordmark from './Wordmark.astro';
+import { NAV_ITEMS } from '../lib/nav';
+import { getEditions, getPartners, getSite } from '../lib/content';
+
+const site = await getSite();
+const editions = await getEditions();
+const strategic = (await getPartners()).filter((p) => p.data.tier === 'strategic');
+
+const socials = [
+  { label: 'LinkedIn', url: site.social.linkedin },
+  { label: 'YouTube', url: site.social.youtube },
+  { label: 'Facebook', url: site.social.facebook },
+].filter((s): s is { label: string; url: string } => !!s.url);
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-night text-white">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <a href="/" class="inline-block rounded-md">
+        <Wordmark />
+        <span class="sr-only"> — home</span>
+      </a>
+      <p class="mt-5 max-w-xs text-sm leading-relaxed text-haze">
+        A community-driven platform for software quality professionals. Based in {site.location},
+        since {site.foundedYear}.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="eyebrow text-mint">Explore</h2>
+      <ul class="mt-4 space-y-1 text-sm">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex min-h-8 items-center text-white/85 hover:text-mint"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-label="Quality Week editions">
+      <h2 class="eyebrow text-mint">Quality Week</h2>
+      <ul class="mt-4 space-y-1 text-sm">
+        {editions.map((e) => (
+          <li>
+            <a
+              href={`/quality-week/${e.data.year}`}
+              class="inline-flex min-h-8 items-center text-white/85 hover:text-mint"
+            >
+              {e.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="eyebrow text-mint">Connect</h2>
+      <ul class="mt-4 space-y-1 text-sm">
+        <li>
+          <a
+            href={`mailto:${site.email}`}
+            class="inline-flex min-h-8 items-center gap-2 break-all text-white/85 hover:text-mint"
+          >
+            <Mail class="h-4 w-4 shrink-0" aria-hidden="true" />
+            {site.email}
+          </a>
+        </li>
+        {socials.map((s) => (
+          <li>
+            <a
+              href={s.url}
+              rel="noopener"
+              class="inline-flex min-h-8 items-center gap-1.5 text-white/85 hover:text-mint"
+            >
+              {s.label}
+              <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-sm text-haze sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year} {site.name}
+      </p>
+      {strategic.length > 0 && (
+        <p>
+          Strategic partner:{' '}
+          {strategic.map((p) => (
+            <a href={p.data.url} rel="noopener" class="font-semibold text-white hover:text-mint">
+              {p.data.name}
+            </a>
+          ))}
+        </p>
+      )}
+    </div>
+  </div>
+</footer>

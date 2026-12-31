@@ -1,0 +1,57 @@
+---
+/**
+ * Privacy-enhanced YouTube player. Nothing is requested from YouTube until the
+ * visitor presses play; the video then loads from youtube-nocookie.com.
+ */
+import Play from '@lucide/astro/icons/play';
+
+interface Props {
+  youtubeId: string;
+  title: string;
+  label?: string;
+}
+const { youtubeId, title, label } = Astro.props;
+---
+
+<div
+  class="relative aspect-video overflow-hidden rounded-md bg-night"
+  data-video={youtubeId}
+  data-video-title={title}
+>
+  <div class="grid-lines absolute inset-0" aria-hidden="true"></div>
+  <button
+    type="button"
+    class="group absolute inset-0 flex flex-col items-start justify-end gap-3 p-5 text-left text-white"
+    data-video-play
+  >
+    <span class="sr-only">Play recording: {title}</span>
+    <span
+      class="grid h-14 w-14 place-items-center rounded-full bg-mint text-night transition-transform group-hover:scale-105"
+      aria-hidden="true"
+    >
+      <Play class="h-6 w-6 translate-x-0.5 fill-current" />
+    </span>
+    {label && (
+      <span class="eyebrow text-xs text-mint" aria-hidden="true">
+        {label}
+      </span>
+    )}
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((wrapper) => {
+    wrapper.querySelector('[data-video-play]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${wrapper.dataset.video}?autoplay=1&rel=0`;
+      iframe.title = wrapper.dataset.videoTitle ?? 'Recording';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.className = 'absolute inset-0 h-full w-full';
+      wrapper.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>

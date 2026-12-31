@@ -1,0 +1,11 @@
+name: 'Mihiri Lekamge'
+locality: local
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Associate QA Architect'
+    organization: '99x'
+    subject: 'The strategic role of exploratory testing in continuous delivery'
+    topics:
+      - exploratory-testing
+      - continuous-testing

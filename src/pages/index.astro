@@ -1,0 +1,322 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Users from '@lucide/astro/icons/users';
+import Lightbulb from '@lucide/astro/icons/lightbulb';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import NetworkMotif from '../components/NetworkMotif.astro';
+import StageBadge from '../components/StageBadge.astro';
+import TopicIcon from '../components/TopicIcon.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import PartnerBlock from '../components/PartnerBlock.astro';
+import CtaBand from '../components/CtaBand.astro';
+import {
+  getEditions,
+  getFeaturedEdition,
+  getPartners,
+  getResources,
+  getSite,
+  getSpeakers,
+  getTopics,
+  speakerYears,
+} from '../lib/content';
+import { formatDateRange } from '../lib/dates';
+import { organizationSchema } from '../lib/schema';
+
+const site = await getSite();
+const featured = await getFeaturedEdition();
+const featuredHref = `/quality-week/${featured.data.year}`;
+const topics = await getTopics();
+const editions = await getEditions();
+const latestCompleted = editions.find((e) => e.data.stage === 'completed');
+
+// Past speakers only, most recent edition first, returning speakers first.
+const pastYears = new Set(
+  editions.filter((e) => e.data.stage === 'completed').map((e) => e.data.year),
+);
+const pastSpeakers = (await getSpeakers())
+  .filter((s) => s.data.appearances.some((a) => pastYears.has(a.year)))
+  .sort(
+    (a, b) =>
+      speakerYears(b).length - speakerYears(a).length || speakerYears(b)[0]! - speakerYears(a)[0]!,
+  )
+  .slice(0, 6);
+
+const recordings = (await getResources())
+  .filter((r) => r.data.type === 'recording' && r.data.featured)
+  .slice(0, 3);
+const strategic = (await getPartners()).filter((p) => p.data.tier === 'strategic');
+
+const pillars = [
+  {
+    icon: BookOpen,
+    title: 'Learn',
+    text: 'Gain practical knowledge from experienced practitioners.',
+  },
+  {
+    icon: Users,
+    title: 'Connect',
+    text: 'Build meaningful relationships across the technology community.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Innovate',
+    text: 'Explore emerging technologies and advance engineering practices.',
+  },
+];
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout jsonLd={organizationSchema(site, origin)}>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-night text-white">
+    <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="absolute -top-40 -left-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-royal/50 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div class="container-page grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:py-36">
+      <div>
+        <p class="eyebrow mb-6 text-mint">Colombo Quality Camp · Since {site.foundedYear}</p>
+        <h1 class="text-5xl leading-[0.98] font-semibold sm:text-7xl lg:text-[5.5rem]">
+          Engineering a better <span class="text-brand-gradient">quality</span> future.
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-haze sm:text-xl">
+          Connect with quality engineering professionals, discover emerging practices and shape the
+          future of software quality together.
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href={featuredHref} class="btn btn-mint">
+            Explore {featured.data.title}
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="/get-involved" class="btn btn-outline-light">
+            Get Involved
+          </a>
+        </div>
+      </div>
+      <NetworkMotif class="hidden h-auto w-full max-w-lg justify-self-end lg:block" />
+    </div>
+    <div class="border-t border-white/10">
+      <a
+        href={featuredHref}
+        class="container-page group flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-sm"
+      >
+        <span class="eyebrow text-xs text-mint">Next up</span>
+        <span class="font-display text-base font-semibold">{featured.data.title}</span>
+        <span class="text-haze">
+          {featured.data.startDate
+            ? formatDateRange(featured.data.startDate, featured.data.endDate)
+            : 'Coming soon — dates to be announced'}
+        </span>
+        <ArrowRight
+          class="ml-auto h-4 w-4 text-mint transition-transform group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </a>
+    </div>
+  </section>
+
+  <!-- Community introduction -->
+  <Section
+    tone="white"
+    id="community"
+    eyebrow="The community"
+    title="A home for people who care how software is built."
+  >
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+      <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
+        <p>
+          Colombo Quality Camp is a community-driven platform from Sri Lanka where software quality
+          professionals exchange knowledge, host events and learn across engineering disciplines.
+        </p>
+        <p>
+          We exist to advance quality engineering, close the gap between QA engineers and
+          developers, and connect local practitioners and students with experts around the world.
+        </p>
+        <p>
+          <a href="/about" class="link inline-flex items-center gap-1.5">
+            About the community <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </p>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {pillars.map((pillar, i) => (
+          <li class="grid grid-cols-[auto_1fr] items-start gap-6 py-7">
+            <span class="font-display text-sm font-medium text-brand-ink" aria-hidden="true">
+              0{i + 1}
+            </span>
+            <div>
+              <h3 class="flex items-center gap-3 text-2xl font-semibold">
+                <pillar.icon class="h-6 w-6 text-brand-ink" aria-hidden="true" />
+                {pillar.title}
+              </h3>
+              <p class="mt-2 text-lg text-ink-soft">{pillar.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- Community impact -->
+  <section class="on-light bg-mist py-16 sm:py-20" aria-labelledby="impact-heading">
+    <div class="container-page">
+      <h2 id="impact-heading" class="eyebrow mb-10 text-brand-ink">
+        Community milestones
+      </h2>
+      <dl class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-impact>
+        {site.impact.map((fact) => (
+          <div class="flex flex-col-reverse border-t-2 border-night pt-5">
+            <dt class="mt-2 max-w-[16rem] leading-snug text-ink-soft">{fact.label}</dt>
+            <dd class="font-display text-5xl leading-none font-semibold text-night sm:text-6xl">
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Featured event -->
+  <section
+    class="relative isolate overflow-hidden bg-night py-20 text-white sm:py-28"
+    aria-labelledby="featured-heading"
+    data-featured-event
+  >
+    <NetworkMotif class="absolute -right-32 -bottom-20 -z-10 h-[130%] w-auto opacity-40" />
+    <div class="container-page">
+      <div class="max-w-3xl">
+        <div class="mb-6 flex flex-wrap items-center gap-4">
+          <p class="eyebrow text-mint">Featured event</p>
+          <StageBadge stage={featured.data.stage} />
+        </div>
+        <h2 id="featured-heading" class="text-5xl leading-none font-semibold sm:text-7xl">
+          {featured.data.title}
+        </h2>
+        {featured.data.theme && (
+          <p class="mt-4 font-display text-2xl text-mint">{featured.data.theme}</p>
+        )}
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-haze sm:text-xl">
+          {featured.data.summary}
+        </p>
+        {featured.data.startDate && (
+          <p class="mt-4 font-display text-xl font-medium">
+            {formatDateRange(featured.data.startDate, featured.data.endDate)}
+          </p>
+        )}
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href={featuredHref} class="btn btn-mint">
+            {featured.data.title} details
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href={site.announcementsUrl} rel="noopener" class="btn btn-outline-light">
+            Official announcements
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas of focus -->
+  <Section
+    tone="paper"
+    id="focus"
+    eyebrow="Areas of focus"
+    title="The craft, end to end."
+    lead="The subjects our community keeps returning to — in talks, workshops and conversations."
+  >
+    <ul class="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+      {topics.map((topic, i) => (
+        <li class="flex flex-col border-r border-b border-line bg-white p-7 sm:p-8">
+          <div class="flex items-center justify-between">
+            <TopicIcon name={topic.data.icon} class="h-7 w-7 text-brand-ink" />
+            <span class="font-display text-sm text-ink-soft" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold">{topic.data.name}</h3>
+          <p class="mt-2 leading-relaxed text-ink-soft">{topic.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- Featured speakers -->
+  <Section
+    tone="white"
+    id="speakers"
+    eyebrow="Past speakers"
+    title="Voices from previous Quality Weeks."
+    lead={`A selection of practitioners who have spoken at past editions. The ${featured.data.title} lineup has not been announced.`}
+  >
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {pastSpeakers.map((speaker) => (
+        <li>
+          <SpeakerCard speaker={speaker} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">
+      <a href="/speakers" class="btn btn-outline-dark">
+        Browse all past speakers <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </p>
+  </Section>
+
+  <!-- Conference recordings -->
+  {recordings.length > 0 && (
+    <Section
+      tone="mist"
+      id="recordings"
+      eyebrow="Conference recordings"
+      title="Catch up on Quality Week."
+      lead="Full-day recordings from past editions, free to watch."
+    >
+      <ul class="grid gap-6 md:grid-cols-3">
+        {recordings.map((resource) => (
+          <li>
+            <ResourceCard resource={resource} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10">
+        <a href="/resources" class="btn btn-night">
+          Open the resource library <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </p>
+    </Section>
+  )}
+
+  <!-- Strategic partner -->
+  {strategic.length > 0 && (
+    <Section
+      tone="paper"
+      id="partner"
+      eyebrow="Partnership"
+      title="Made possible with our strategic partner."
+    >
+      <div class="space-y-6">
+        {strategic.map((partner) => (
+          <PartnerBlock partner={partner} />
+        ))}
+      </div>
+      {latestCompleted && (
+        <p class="mt-8 text-ink-soft">
+          Interested in supporting the community?{' '}
+          <a href="/get-involved#partner" class="link">
+            Become a community partner
+          </a>
+          .
+        </p>
+      )}
+    </Section>
+  )}
+
+  <CtaBand />
+</BaseLayout>

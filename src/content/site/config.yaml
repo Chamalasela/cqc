@@ -1,0 +1,39 @@
+# Central site configuration. Edit contact details, social links and the
+# featured Quality Week edition here — every page reads from this file.
+name: Colombo Quality Camp
+shortName: CQC
+tagline: Engineering a better quality future.
+description: >-
+  Colombo Quality Camp is a community-driven platform from Sri Lanka where software
+  quality professionals share knowledge, host events and learn together. Home of the
+  annual Quality Week conference.
+foundedYear: 2020
+location: Colombo, Sri Lanka
+email: contact@colomboqualitycamp.com
+
+# The Quality Week edition promoted in the header button and homepage.
+featuredEditionYear: 2027
+
+social:
+  linkedin: https://www.linkedin.com/company/colombo-quality-camp
+  youtube: https://www.youtube.com/@colomboqualitycamp7082
+  # facebook: add the official page URL once confirmed (see CONTENT-GAPS.md)
+
+# Where official announcements are published first.
+announcementsUrl: https://www.linkedin.com/company/colombo-quality-camp
+
+# Homepage "community impact" figures. Every figure must have a source —
+# never add participant counts, reach or ratings that are not verified.
+impact:
+  - value: '2020'
+    label: The year Colombo Quality Camp was established
+    source: CQC LinkedIn company page
+  - value: Since 2020
+    label: Quality Week has been organized by the community
+    source: CQC post on Ministry of Testing, September 2023
+  - value: '15'
+    label: Local and international speakers at Quality Week 2026
+    source: Hiru News and Daily Mirror, February 2026
+  - value: '5'
+    label: Days of sessions at Quality Week 2026
+    source: Hiru News and Daily Mirror, February 2026

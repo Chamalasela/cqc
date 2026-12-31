@@ -1,0 +1,9 @@
+name: 'Dulanga Weragama'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Senior Software QA Engineer'
+    organization: 'Sana Commerce'
+    subject: 'Accessibility testing'
+    topics:
+      - accessibility-testing

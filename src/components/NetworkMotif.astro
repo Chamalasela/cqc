@@ -1,0 +1,93 @@
+---
+/**
+ * Decorative "connected community" graphic: nodes joined by lines, echoing both
+ * engineering diagrams and a network of people. Purely decorative.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const nodes: [number, number, number][] = [
+  [60, 80, 5],
+  [180, 40, 4],
+  [300, 110, 7],
+  [430, 60, 4],
+  [520, 150, 6],
+  [110, 210, 6],
+  [240, 230, 4],
+  [370, 250, 8],
+  [490, 300, 4],
+  [70, 350, 4],
+  [200, 380, 7],
+  [330, 400, 4],
+  [450, 430, 6],
+  [130, 500, 5],
+  [280, 530, 4],
+  [410, 560, 5],
+  [540, 520, 4],
+];
+const edges: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [0, 5],
+  [5, 6],
+  [6, 2],
+  [6, 7],
+  [7, 4],
+  [7, 8],
+  [5, 9],
+  [9, 10],
+  [10, 6],
+  [10, 11],
+  [11, 7],
+  [11, 12],
+  [12, 8],
+  [10, 13],
+  [13, 14],
+  [14, 11],
+  [14, 15],
+  [15, 12],
+  [15, 16],
+  [16, 8],
+];
+const highlighted = new Set([2, 7, 10, 12]);
+---
+
+<svg viewBox="0 0 600 620" fill="none" class={className} aria-hidden="true" focusable="false">
+  <g stroke="#22f0a8" stroke-opacity="0.28" stroke-width="1">
+    {edges.map(([a, b]) => {
+      const [x1, y1] = nodes[a]!;
+      const [x2, y2] = nodes[b]!;
+      return <line x1={x1} y1={y1} x2={x2} y2={y2} />;
+    })}
+  </g>
+  {nodes.map(([x, y, r], i) =>
+    highlighted.has(i) ? (
+      <g>
+        <circle
+          cx={x}
+          cy={y}
+          r={r * 2.4}
+          fill="#22f0a8"
+          class="pulse-node"
+          opacity="0.35"
+          style={`animation-delay:${i * 0.35}s`}
+        />
+        <circle cx={x} cy={y} r={r} fill="#22f0a8" />
+      </g>
+    ) : (
+      <circle
+        cx={x}
+        cy={y}
+        r={r}
+        fill="#050f2e"
+        stroke="#22f0a8"
+        stroke-opacity="0.7"
+        stroke-width="1.5"
+      />
+    ),
+  )}
+</svg>

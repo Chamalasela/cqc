@@ -1,0 +1,27 @@
+---
+import Inbox from '@lucide/astro/icons/inbox';
+
+interface Props {
+  title: string;
+  tone?: 'light' | 'dark';
+}
+const { title, tone = 'light', ...rest } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div
+  class:list={[
+    'rounded-md border border-dashed px-6 py-12 text-center',
+    dark ? 'border-mint/40 text-white' : 'border-night/30 bg-white text-ink',
+  ]}
+  {...rest}
+>
+  <Inbox
+    class:list={['mx-auto h-8 w-8', dark ? 'text-mint' : 'text-brand-ink']}
+    aria-hidden="true"
+  />
+  <p class="mt-4 font-display text-xl font-semibold">{title}</p>
+  <div class:list={['mx-auto mt-2 max-w-xl leading-relaxed', dark ? 'text-haze' : 'text-ink-soft']}>
+    <slot />
+  </div>
+</div>

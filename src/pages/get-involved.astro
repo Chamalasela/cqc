@@ -1,0 +1,131 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Mail from '@lucide/astro/icons/mail';
+import MicVocal from '@lucide/astro/icons/mic-vocal';
+import HeartHandshake from '@lucide/astro/icons/heart-handshake';
+import Ticket from '@lucide/astro/icons/ticket';
+import PenLine from '@lucide/astro/icons/pen-line';
+import Handshake from '@lucide/astro/icons/handshake';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { getFeaturedEdition, getSite } from '../lib/content';
+
+const site = await getSite();
+const featured = await getFeaturedEdition();
+const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
+const pathways = [
+  {
+    id: 'speak',
+    icon: MicVocal,
+    title: 'Become a speaker',
+    text: 'Share a lesson, a technique or a story from your work. First-time speakers are welcome, and talks from both QA and development perspectives are encouraged.',
+    how: 'Email a short outline of your talk idea and a line about yourself. Speaker calls for Quality Week are announced on LinkedIn.',
+    action: { label: 'Propose a talk by email', href: mail('Speaker proposal') },
+  },
+  {
+    id: 'volunteer',
+    icon: HeartHandshake,
+    title: 'Volunteer',
+    text: 'Events are run by volunteers. Help with hosting sessions, coordinating speakers, design, communications or technical production.',
+    how: 'Tell us what you would like to help with and how much time you can offer.',
+    action: { label: 'Offer to volunteer by email', href: mail('Volunteering') },
+  },
+  {
+    id: 'attend',
+    icon: Ticket,
+    title: 'Attend events',
+    text: 'Join Quality Week and other community sessions. Professionals, university students and anyone curious about software quality are welcome.',
+    how: 'Browse what is coming up, or catch up on recordings from past editions.',
+    action: { label: 'See events', href: '/events' },
+  },
+  {
+    id: 'share',
+    icon: PenLine,
+    title: 'Share educational content',
+    text: 'Contribute an article, tutorial, slide deck or workshop material to the resource library so others can learn from it.',
+    how: 'Send a link to your material, or a short description of what you would like to write.',
+    action: { label: 'Submit content by email', href: mail('Content contribution') },
+  },
+  {
+    id: 'partner',
+    icon: Handshake,
+    title: 'Become a community partner',
+    text: 'Organizations, universities and other communities can support events and help more people take part.',
+    how: 'Introduce your organization and how you would like to collaborate.',
+    action: { label: 'Discuss a partnership by email', href: mail('Community partnership') },
+  },
+];
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Ways to take part in Colombo Quality Camp: become a speaker, volunteer, attend events, share educational content or become a community partner."
+>
+  <PageHero
+    eyebrow="Get involved"
+    title="This community is made by the people in it."
+    lead="Five ways to take part — pick the one that fits where you are right now."
+  />
+
+  <Section tone="paper" id="pathways">
+    <h2 class="sr-only">Participation pathways</h2>
+    <ol class="border-t border-line" data-pathways>
+      {pathways.map((path, i) => (
+        <li
+          id={path.id}
+          class="grid scroll-mt-24 gap-6 border-b border-line py-10 lg:grid-cols-[5rem_1.2fr_1fr] lg:gap-10"
+        >
+          <p class="font-display text-sm font-medium text-brand-ink" aria-hidden="true">
+            0{i + 1}
+          </p>
+          <div>
+            <h3 class="flex items-center gap-3 text-2xl font-semibold sm:text-3xl">
+              <path.icon class="h-7 w-7 shrink-0 text-brand-ink" aria-hidden="true" />
+              {path.title}
+            </h3>
+            <p class="mt-4 text-lg leading-relaxed text-ink-soft">{path.text}</p>
+          </div>
+          <div class="rounded-md border border-line bg-white p-6">
+            <p class="eyebrow text-xs text-brand-ink">How</p>
+            <p class="mt-2 leading-relaxed text-ink">{path.how}</p>
+            <p class="mt-5">
+              <a href={path.action.href} class="btn btn-night w-full text-center">
+                {path.action.href.startsWith('mailto:') ? (
+                  <Mail class="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : null}
+                {path.action.label}
+                {!path.action.href.startsWith('mailto:') && (
+                  <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                )}
+              </a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10 max-w-3xl leading-relaxed text-ink-soft">
+      The email buttons open your own mail app with a message addressed to{' '}
+      <a href={`mailto:${site.email}`} class="link">
+        {site.email}
+      </a>
+      . Dedicated application forms will be linked here when the organizers publish them.
+    </p>
+  </Section>
+
+  <Section tone="night" id="next" eyebrow="Next up" title={`${featured.data.title} is coming.`}>
+    <p class="max-w-2xl text-lg leading-relaxed text-haze">
+      Follow the community for speaker calls, registration and programme announcements.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={`/quality-week/${featured.data.year}`} class="btn btn-mint">
+        {featured.data.title} <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a href={site.announcementsUrl} rel="noopener" class="btn btn-outline-light">
+        Follow on LinkedIn <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

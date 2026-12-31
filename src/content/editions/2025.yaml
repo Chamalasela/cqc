@@ -1,0 +1,33 @@
+year: 2025
+title: Quality Week 2025
+stage: completed
+theme: QA Evolution – Adapting to Change and New Challenges
+summary: >-
+  A five-day virtual conference on how quality assurance adapts to new tools,
+  new risks and new expectations.
+intro:
+  - >-
+    Quality Week 2025 looked at a profession in motion. Speakers from Sri Lanka and
+    abroad covered AI-assisted testing, automation, security, accessibility and
+    exploratory testing across five evening sessions.
+startDate: 2025-02-17
+endDate: 2025-02-21
+dailyStartTime: '17:00'
+dailyEndTime: '18:30'
+format: virtual
+days: 5
+rosterComplete: false
+topics:
+  - ai-testing
+  - test-automation
+  - security-testing
+  - accessibility-testing
+  - exploratory-testing
+topicsConfirmed: true
+partners:
+  - 99x
+sources:
+  - label: Daily FT, 13 February 2025
+    url: https://www.ft.lk/it-telecom-tech/99x-to-drive-qa-innovation-across-borders-at-quality-week-2025/50-772991
+  - label: Daily News, 20 February 2025
+    url: https://dailynews.lk/2025/02/20/business/726940/99x-to-drive-qa-innovation-across-borders-at-quality-week-2025/

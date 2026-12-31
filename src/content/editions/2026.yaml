@@ -1,0 +1,45 @@
+year: 2026
+title: Quality Week 2026
+stage: completed
+theme: Quality in the Age of Intelligence
+summary: >-
+  Five evenings on redefining assurance for human–AI collaboration, with 11
+  international and 4 local speakers.
+intro:
+  - >-
+    Quality Week 2026 asked what assurance means when people and intelligent systems
+    build software together. Across five days, practitioners from Sri Lanka and abroad
+    shared how they test, trust and take responsibility for AI-assisted work.
+startDate: 2026-02-16
+endDate: 2026-02-20
+dailyStartTime: '17:00'
+dailyEndTime: '18:30'
+days: 5
+speakerCounts:
+  international: 11
+  local: 4
+rosterComplete: false
+topics:
+  - ai-testing
+  - test-automation
+  - performance-engineering
+  - security-testing
+  - quality-engineering
+topicsConfirmed: true
+highlights:
+  - Root causes behind flaky tests
+  - Building trust in AI-driven systems
+  - Securing large language models
+  - Performance testing with AI
+  - Human–AI collaboration and agentic AI
+  - Testing unpredictable systems and critical reasoning
+  - The changing QA job landscape in Sri Lanka
+partners:
+  - 99x
+sources:
+  - label: Hiru News, 9 February 2026
+    url: https://hirunews.lk/en/business/445431/quality-in-the-age-of-intelligence-99x-hosts-quality-week-2026
+  - label: Daily Mirror, 10 February 2026
+    url: https://www.dailymirror.lk/Business-News/99x-to-host-Quality-Week-2026-themed-Quality-in-the-Age-of-Intelligence/273-332494
+  - label: CQC LinkedIn — Quality Week 2026 daily posts
+    url: https://www.linkedin.com/company/colombo-quality-camp

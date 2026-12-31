@@ -1,0 +1,140 @@
+---
+import Search from '@lucide/astro/icons/search';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import EmptyState from '../components/EmptyState.astro';
+import FilterSelect from '../components/FilterSelect.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { resourceTypes } from '../content.config';
+import { RESOURCE_TYPE_LABELS, getResources, getSite, getTopics } from '../lib/content';
+
+const site = await getSite();
+const resources = await getResources();
+const topics = await getTopics();
+
+const years = [...new Set(resources.map((r) => r.data.year))].sort((a, b) => b - a);
+const usedTopics = new Set(resources.flatMap((r) => r.data.topics.map((t) => t.id)));
+const topicOptions = topics
+  .filter((t) => usedTopics.has(t.id))
+  .map((t) => ({ value: t.id, label: t.data.name }));
+const typeOptions = resourceTypes.map((t) => ({ value: t, label: RESOURCE_TYPE_LABELS[t] }));
+---
+
+<BaseLayout
+  title="Resources"
+  description="The Colombo Quality Camp resource library: Quality Week conference recordings, slides, articles, tutorials and workshop materials."
+>
+  <PageHero
+    eyebrow="Resource library"
+    title="Knowledge, shared freely."
+    lead="Conference recordings and learning materials from the community. Every item links to a verified public source."
+  />
+
+  <div class="on-light bg-paper py-14 sm:py-20" data-filter data-filter-noun="resources">
+    <div class="container-page">
+      <form
+        class="grid gap-4 rounded-md border border-line bg-white p-5 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end"
+        role="search"
+        aria-label="Search and filter resources"
+        onsubmit="return false"
+      >
+        <div class="min-w-0">
+          <label for="filter-q" class="mb-1.5 block text-sm font-medium text-ink">
+            Search
+          </label>
+          <div class="relative">
+            <Search
+              class="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink-soft"
+              aria-hidden="true"
+            />
+            <input
+              id="filter-q"
+              type="search"
+              class="field pl-11"
+              placeholder="Title or description"
+              autocomplete="off"
+              data-filter-control="q"
+            />
+          </div>
+        </div>
+        <FilterSelect
+          name="type"
+          label="Resource type"
+          allLabel="All types"
+          options={typeOptions}
+        />
+        <FilterSelect
+          name="year"
+          label="Year"
+          allLabel="All years"
+          options={years.map((y) => ({ value: String(y), label: String(y) }))}
+        />
+        <FilterSelect name="topic" label="Topic" allLabel="All topics" options={topicOptions} />
+        <button type="button" class="btn btn-outline-dark" data-filter-reset>
+          Clear
+        </button>
+      </form>
+      <p class="mt-4 text-sm text-ink-soft" role="status" aria-live="polite" data-filter-count>
+        Showing {resources.length} of {resources.length} resources
+      </p>
+
+      {resources.length > 0 ? (
+        <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-resource-list>
+          {resources.map((resource) => (
+            <li
+              data-filter-item
+              data-type={resource.data.type}
+              data-year={String(resource.data.year)}
+              data-topic={resource.data.topics.map((t) => t.id).join(',')}
+              data-q={`${resource.data.title} ${resource.data.description ?? ''}`.toLowerCase()}
+            >
+              <ResourceCard resource={resource} headingLevel="h2" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="mt-8">
+          <EmptyState title="No resources have been published yet">
+            <p>Recordings and materials will appear here as they are released.</p>
+          </EmptyState>
+        </div>
+      )}
+
+      <div class="mt-8" data-filter-empty hidden>
+        <EmptyState title="No resources match these filters">
+          <p>
+            Nothing of that kind has been published yet. More recordings are on the community’s{' '}
+            {site.social.youtube ? (
+              <a href={site.social.youtube} rel="noopener" class="link">
+                YouTube channel
+              </a>
+            ) : (
+              'YouTube channel'
+            )}
+            .
+          </p>
+          <p class="mt-5">
+            <button type="button" class="btn btn-night" data-filter-reset>
+              Clear filters
+            </button>
+          </p>
+        </EmptyState>
+      </div>
+
+      <p class="mt-12 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        Videos load from YouTube’s privacy-enhanced domain only after you press play. Until then, no
+        request is made to YouTube.
+      </p>
+    </div>
+  </div>
+
+  <CtaBand
+    title="Have material worth sharing?"
+    lead="Slides, articles, tutorials and workshop materials from community members are welcome."
+  />
+</BaseLayout>
+
+<script>
+  import '../scripts/filter.ts';
+</script>

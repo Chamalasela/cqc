@@ -1,0 +1,134 @@
+---
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Wordmark from './Wordmark.astro';
+import { NAV_ITEMS, isActive } from '../lib/nav';
+import { getFeaturedEdition } from '../lib/content';
+
+const featured = await getFeaturedEdition();
+const ctaHref = `/quality-week/${featured.data.year}`;
+const { pathname } = Astro.url;
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-night text-white" data-site-header>
+  <div class="container-page flex h-18 items-center justify-between gap-6">
+    <a href="/" class="shrink-0 rounded-md">
+      <Wordmark />
+      <span class="sr-only"> — home</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {NAV_ITEMS.map((item) => {
+          const active = isActive(item.href, pathname);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-mint',
+                  active ? 'text-mint' : 'text-white/85',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={ctaHref}
+        class="btn btn-mint hidden min-h-11 px-4 py-2 text-sm sm:inline-flex"
+        data-header-cta
+      >
+        {featured.data.title}
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        class="grid h-11 w-11 place-items-center rounded-md border border-white/20 xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only" data-nav-toggle-label>
+          Open menu
+        </span>
+        <Menu class="h-5 w-5" aria-hidden="true" data-icon-open />
+        <X class="hidden h-5 w-5" aria-hidden="true" data-icon-close />
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    aria-label="Mobile"
+    class="border-t border-white/10 bg-night xl:hidden"
+    hidden
+    data-mobile-nav
+  >
+    <ul class="container-page flex flex-col py-4">
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(item.href, pathname);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-12 items-center border-b border-white/10 font-display text-lg font-medium',
+                active ? 'text-mint' : 'text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+      <li class="pt-5 pb-2">
+        <a href={ctaHref} class="btn btn-mint w-full">
+          {featured.data.title}
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  const label = toggle?.querySelector('[data-nav-toggle-label]');
+  const iconOpen = toggle?.querySelector('[data-icon-open]');
+  const iconClose = toggle?.querySelector('[data-icon-close]');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Close the panel if the viewport grows into the desktop layout.
+  window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

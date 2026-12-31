@@ -1,0 +1,26 @@
+---
+import { STAGE_LABELS, type EditionStage } from '../lib/edition';
+
+interface Props {
+  stage: EditionStage;
+  tone?: 'dark' | 'light';
+}
+const { stage, tone = 'dark' } = Astro.props;
+const live = stage !== 'completed';
+---
+
+<span
+  data-stage={stage}
+  class:list={[
+    'inline-flex items-center gap-2 rounded-sm border px-3 py-1.5 font-display text-sm font-semibold tracking-wide uppercase',
+    tone === 'dark' ? 'border-mint/50 text-mint' : 'border-night/25 bg-white text-navy',
+  ]}
+>
+  {live && (
+    <span
+      class:list={['h-2 w-2 rounded-full', tone === 'dark' ? 'bg-mint' : 'bg-brand']}
+      aria-hidden="true"
+    />
+  )}
+  {STAGE_LABELS[stage]}
+</span>

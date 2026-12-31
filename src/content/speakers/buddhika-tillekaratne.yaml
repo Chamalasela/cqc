@@ -1,0 +1,8 @@
+name: 'Buddhika Tillekaratne'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'QA Architect'
+    subject: 'Advancing QA for data pipelines (with Saneth Abeykoon)'
+    topics:
+      - quality-engineering

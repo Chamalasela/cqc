@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Change the brand here and the whole site follows.
+ * Tailwind generates utilities from these names (bg-night, text-mint, …).
+ */
+@theme {
+  /* Colours are taken from the CQC logo: a green-to-cyan badge on deep navy. */
+  --color-night: #050f2e; /* deepest navy — dark sections, header, footer */
+  --color-navy: #0a1d63; /* logo backdrop navy — raised surfaces on dark */
+  --color-royal: #1437c8; /* royal blue glow behind dark heroes */
+  --color-mint: #22f0a8; /* logo green — accents and buttons on dark */
+  --color-cyan: #01cffb; /* logo cyan — second stop of the brand gradient */
+  --color-brand: #00b894; /* green-teal — accents and large graphics on light */
+  --color-brand-ink: #04706b; /* teal that passes AA as text on light */
+  --color-haze: #b9cdf3; /* soft blue — secondary text on dark */
+  --color-mist: #eaf7fb; /* light aqua background */
+  --color-paper: #f6f8fc; /* off-white background */
+  --color-ink: #0b1437; /* body text */
+  --color-ink-soft: #485273; /* secondary text on light */
+  --color-line: #d6deee; /* hairlines on light */
+
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --container-page: 76rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss03';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, clearly visible focus ring everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-brand-ink);
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-night);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-(--container-page) px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-display text-sm font-medium tracking-[0.18em] uppercase;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 font-display text-base font-semibold transition-colors duration-200;
+  }
+
+  /* Mint on dark sections */
+  .btn-mint {
+    @apply bg-linear-to-r from-mint to-cyan text-night hover:from-white hover:to-white;
+  }
+
+  /* Solid night on light sections */
+  .btn-night {
+    @apply bg-night text-white hover:bg-navy;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/40 text-white hover:border-mint hover:text-mint;
+  }
+
+  .btn-outline-dark {
+    @apply border border-night/30 text-night hover:border-night hover:bg-night hover:text-white;
+  }
+
+  .link {
+    @apply font-medium text-brand-ink underline decoration-brand-ink/40 underline-offset-4 hover:decoration-brand-ink;
+  }
+
+  .link-light {
+    @apply font-medium text-mint underline decoration-mint/40 underline-offset-4 hover:decoration-mint;
+  }
+
+  .field {
+    @apply min-h-12 w-full rounded-md border border-night/25 bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink-soft;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-sm border border-night/15 bg-mist px-2.5 py-1 text-xs font-medium text-navy;
+  }
+
+  .tag-dark {
+    @apply inline-flex items-center rounded-sm border border-mint/30 px-2.5 py-1 text-xs font-medium text-haze;
+  }
+}
+
+/* The logo's green-to-cyan gradient, as text. */
+.text-brand-gradient {
+  background-image: linear-gradient(90deg, var(--color-mint), var(--color-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle blueprint grid used on dark hero sections. */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(1 207 251 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(1 207 251 / 0.08) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-node {
+    animation: pulse-node 4s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  @keyframes pulse-node {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.35);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

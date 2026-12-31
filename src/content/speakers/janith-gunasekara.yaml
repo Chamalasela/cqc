@@ -1,0 +1,9 @@
+name: 'Janith Gunasekara'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Head of Quality Engineering'
+    organization: 'Circles'
+    subject: 'Balancing speed and quality in automation'
+    topics:
+      - test-automation

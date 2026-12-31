@@ -1,0 +1,236 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { Image } from 'astro:assets';
+import TopicIcon from '../components/TopicIcon.astro';
+import PartnerBlock from '../components/PartnerBlock.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getEditions, getFeaturedEdition, getPartners, getSite, getTopics } from '../lib/content';
+import { organizationSchema } from '../lib/schema';
+
+const site = await getSite();
+const topics = await getTopics();
+const featured = await getFeaturedEdition();
+const editions = (await getEditions()).filter((e) => e.data.stage === 'completed' && e.data.theme);
+// Team photo wall: picks up every image dropped into src/assets/team/.
+const teamPhotos = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>(
+    '../assets/team/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}',
+    {
+      eager: true,
+    },
+  ),
+)
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([, module]) => module.default);
+const strategic = (await getPartners()).filter((p) => p.data.tier === 'strategic');
+
+const purposes = [
+  'Advance software quality engineering.',
+  'Bridge the gap between QA engineers and software developers.',
+  'Encourage continuous learning and knowledge-sharing.',
+  'Connect Sri Lankan quality professionals with international experts.',
+  'Support university students and emerging technology professionals.',
+  'Promote modern engineering practices and innovation.',
+];
+
+const values = [
+  {
+    title: 'Community first',
+    text: 'Run by practitioners, for practitioners. Events exist to serve the people who attend them.',
+  },
+  {
+    title: 'Open knowledge',
+    text: 'What is learned is shared — recordings and materials are published for everyone.',
+  },
+  {
+    title: 'Inclusive by design',
+    text: 'Students, career changers and senior engineers all have something to teach and to learn.',
+  },
+  {
+    title: 'Curious and current',
+    text: 'We keep pace with how software is really built, from automation to AI.',
+  },
+];
+---
+
+<BaseLayout
+  title="About CQC"
+  description="Colombo Quality Camp is a community-driven platform established in 2020 in Colombo, Sri Lanka, for software quality professionals to share knowledge and organize events."
+  jsonLd={organizationSchema(site, Astro.site!.origin)}
+>
+  <PageHero
+    eyebrow="About CQC"
+    title="A quality engineering community, built in Colombo."
+    lead={`Since ${site.foundedYear}, Colombo Quality Camp has given software quality professionals a place to exchange knowledge, organize events and collaborate across engineering disciplines.`}
+  />
+
+  <Section
+    tone="white"
+    id="history"
+    eyebrow="Our story"
+    title="From a group of enthusiasts to an annual conference."
+  >
+    <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
+        <p>
+          Colombo Quality Camp was established in {site.foundedYear} in Colombo, Sri Lanka, by
+          people who care about how software is made. It began with a simple aim: to bring QA
+          engineers and software developers closer together and to act as a facilitator for
+          knowledge about emerging technologies and quality practices.
+        </p>
+        <p>
+          The same year, the community organized its first Quality Week. The conference has grown
+          into a meeting point for practitioners in Sri Lanka and speakers from around the world,
+          and the community continues to be driven by the people who take part in it.
+        </p>
+      </div>
+      <ol class="border-l-2 border-night/15 pl-6" aria-label="Timeline">
+        <li class="relative pb-7">
+          <span
+            class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full bg-brand"
+            aria-hidden="true"
+          ></span>
+          <p class="font-display text-2xl font-semibold text-night">{site.foundedYear}</p>
+          <p class="mt-1 text-ink-soft">
+            Colombo Quality Camp is established; Quality Week begins.
+          </p>
+        </li>
+        {[...editions].reverse().map((e) => (
+          <li class="relative pb-7">
+            <span
+              class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full bg-brand"
+              aria-hidden="true"
+            />
+            <p class="font-display text-2xl font-semibold text-night">{e.data.year}</p>
+            <p class="mt-1 text-ink-soft">
+              <a href={`/quality-week/${e.data.year}`} class="link">
+                {e.data.title}
+              </a>
+              : {e.data.theme}
+            </p>
+          </li>
+        ))}
+        <li class="relative">
+          <span
+            class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full border-2 border-brand bg-white"
+            aria-hidden="true"
+          ></span>
+          <p class="font-display text-2xl font-semibold text-night">{featured.data.year}</p>
+          <p class="mt-1 text-ink-soft">
+            <a href={`/quality-week/${featured.data.year}`} class="link">
+              {featured.data.title}
+            </a>{' '}
+            — coming soon.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section tone="night" id="purpose" eyebrow="Purpose" title="Why we exist">
+    <ol class="grid gap-x-12 sm:grid-cols-2">
+      {purposes.map((purpose, i) => (
+        <li class="flex gap-5 border-t border-white/15 py-6">
+          <span class="font-display text-sm font-medium text-mint" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <p class="font-display text-xl leading-snug font-medium">{purpose}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section tone="paper" id="values" eyebrow="Values" title="How we work">
+    <ul class="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((value) => (
+        <li class="border-t-2 border-night pt-5">
+          <h3 class="text-xl font-semibold">{value.title}</h3>
+          <p class="mt-2 leading-relaxed text-ink-soft">{value.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    tone="white"
+    id="focus"
+    eyebrow="Quality engineering focus"
+    title="What we talk about"
+    lead="Quality is a whole-team discipline. These are the areas the community explores."
+  >
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {topics.map((topic) => (
+        <li class="flex items-center gap-4 rounded-md border border-line bg-paper px-5 py-4">
+          <TopicIcon name={topic.data.icon} class="h-6 w-6 shrink-0 text-brand-ink" />
+          <span class="font-display text-lg font-medium">{topic.data.name}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="mist" id="quality-week" eyebrow="Quality Week" title="Our flagship initiative">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <p class="text-lg leading-relaxed text-ink-soft">
+        Quality Week is the community’s annual conference, organized since {site.foundedYear}.
+        Recent editions have run as five evening sessions, bringing local and international speakers
+        together around a shared theme — from new chapters of software quality in 2023 to quality in
+        the age of intelligence in 2026.
+      </p>
+      <p class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+        <a href="/quality-week" class="btn btn-night">
+          Explore Quality Week <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </p>
+    </div>
+  </Section>
+
+  {strategic.length > 0 && (
+    <Section tone="paper" id="partner" eyebrow="Partnership" title="Strategic partnership with 99x">
+      <div class="space-y-6">
+        {strategic.map((partner) => (
+          <PartnerBlock partner={partner} />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  {/*
+    Photo wall: every image in src/assets/team/ is shown automatically, in file-name
+    order. Pictures only — no names or titles. The section is hidden while the folder is empty.
+  */}
+  {teamPhotos.length > 0 && (
+    <Section
+      tone="white"
+      id="team"
+      eyebrow="Organizing team"
+      title="The people behind the community"
+      lead="Colombo Quality Camp is run by volunteers. These are some of the people who make it happen."
+    >
+      <ul
+        class="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 md:grid-cols-8 lg:grid-cols-10"
+        data-team
+      >
+        {teamPhotos.map((photo) => (
+          <li>
+            <Image
+              src={photo}
+              alt="Member of the Colombo Quality Camp community"
+              width={240}
+              height={240}
+              fit="cover"
+              position="top"
+              loading="lazy"
+              class="aspect-square w-full rounded-md object-cover"
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <CtaBand />
+</BaseLayout>

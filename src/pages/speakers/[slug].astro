@@ -1,0 +1,181 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntries } from 'astro:content';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../../components/Avatar.astro';
+import NetworkMotif from '../../components/NetworkMotif.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getEditions, getSpeakers, latestAppearance, type Speaker } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const speakers = await getSpeakers();
+  return speakers.map((speaker) => ({ params: { slug: speaker.id }, props: { speaker } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  speaker: Speaker;
+}
+const { speaker } = Astro.props;
+const s = speaker.data;
+const latest = latestAppearance(speaker);
+const role = [latest.jobTitle, latest.organization].filter(Boolean).join(', ');
+const editions = await getEditions();
+const editionYears = new Set(editions.map((e) => e.data.year));
+
+const sessions = (await getCollection('sessions')).filter((x) =>
+  x.data.speakers.some((ref) => ref.id === speaker.id),
+);
+const resources = (await getCollection('resources')).filter((x) =>
+  x.data.speakers.some((ref) => ref.id === speaker.id),
+);
+
+const history = await Promise.all(
+  [...s.appearances]
+    .sort((a, b) => b.year - a.year)
+    .map(async (appearance) => ({
+      appearance,
+      topics: await getEntries(appearance.topics),
+      sessions: sessions.filter((x) => x.data.year === appearance.year),
+      recordings: resources.filter((x) => x.data.year === appearance.year),
+    })),
+);
+
+const LOCALITY = {
+  local: 'Local speaker (Sri Lanka)',
+  international: 'International speaker',
+} as const;
+const years = history.map((h) => h.appearance.year);
+const description = `${s.name} spoke at Quality Week ${years.join(' and ')}. View their sessions and recordings from Colombo Quality Camp.`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: s.name,
+  url: new URL(`/speakers/${speaker.id}`, Astro.site).href,
+  ...(s.linkedin ? { sameAs: [s.linkedin] } : {}),
+};
+---
+
+<BaseLayout
+  title={`${s.name} — Speaker`}
+  description={description}
+  ogType="profile"
+  jsonLd={personSchema}
+>
+  <section class="relative isolate overflow-hidden bg-night text-white">
+    <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+    <NetworkMotif class="absolute top-0 -right-24 -z-10 hidden h-full w-auto opacity-50 md:block" />
+    <div class="container-page py-14 sm:py-20">
+      <p class="mb-8">
+        <a
+          href="/speakers"
+          class="inline-flex min-h-6 items-center gap-2 text-sm text-haze hover:text-mint"
+        >
+          <ArrowLeft class="h-4 w-4" aria-hidden="true" /> All speakers
+        </a>
+      </p>
+      <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+        <div class="[&_[data-avatar-fallback]]:bg-mint [&_[data-avatar-fallback]]:text-night">
+          <Avatar name={s.name} portrait={s.portrait} size="xl" />
+        </div>
+        <div>
+          <p class="eyebrow mb-3 text-mint">
+            Past speaker · Quality Week {[...years].reverse().join(', ')}
+          </p>
+          <h1 class="text-4xl leading-tight font-semibold sm:text-6xl">{s.name}</h1>
+          {role && (
+            <p class="mt-3 text-lg text-haze" data-speaker-role>
+              {role} <span class="whitespace-nowrap">(as of {latest.year})</span>
+            </p>
+          )}
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {s.locality && <li class="tag-dark">{LOCALITY[s.locality]}</li>}
+            {s.country && <li class="tag-dark">{s.country}</li>}
+          </ul>
+          {s.linkedin && (
+            <p class="mt-5">
+              <a href={s.linkedin} rel="noopener" class="link-light inline-flex items-center gap-1">
+                LinkedIn profile <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {s.bio && (
+    <Section tone="white" id="bio" title="Biography">
+      <p class="max-w-3xl text-lg leading-relaxed text-ink-soft">{s.bio}</p>
+    </Section>
+  )}
+
+  <Section tone="paper" id="history" eyebrow="Conference history" title="At Quality Week">
+    <ol class="border-t border-line" data-speaker-history>
+      {history.map(({ appearance, topics, sessions: yearSessions, recordings }) => (
+        <li class="grid gap-4 border-b border-line py-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
+          <p class="font-display text-4xl leading-none font-semibold text-night">
+            {editionYears.has(appearance.year) ? (
+              <a
+                href={`/quality-week/${appearance.year}`}
+                class="underline decoration-brand/40 decoration-2 underline-offset-8 hover:decoration-brand"
+              >
+                {appearance.year}
+                <span class="sr-only"> — Quality Week {appearance.year}</span>
+              </a>
+            ) : (
+              appearance.year
+            )}
+          </p>
+          <div>
+            <h3 class="text-xl font-semibold">
+              {appearance.sessionTitle ??
+                appearance.subject ??
+                `Speaker at Quality Week ${appearance.year}`}
+            </h3>
+            {!appearance.sessionTitle && appearance.subject && (
+              <p class="mt-1 text-sm text-ink-soft">
+                Subject as publicly reported; the exact session title is not yet verified.
+              </p>
+            )}
+            {(appearance.jobTitle || appearance.organization) && (
+              <p class="mt-2 text-ink-soft">
+                {[appearance.jobTitle, appearance.organization].filter(Boolean).join(', ')} at the
+                time
+              </p>
+            )}
+            {topics.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {topics.map((topic) => (
+                  <li class="tag">{topic.data.name}</li>
+                ))}
+              </ul>
+            )}
+            {yearSessions.length > 0 && (
+              <p class="mt-4 text-ink-soft">
+                Appeared in: {yearSessions.map((x) => x.data.title).join(', ')}
+              </p>
+            )}
+            {recordings.length > 0 && (
+              <ul class="mt-4 space-y-2">
+                {recordings.map((r) => (
+                  <li>
+                    <a href={r.data.url} rel="noopener" class="link inline-flex items-center gap-1">
+                      Watch recording: {r.data.title}
+                      <ArrowUpRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <CtaBand />
+</BaseLayout>

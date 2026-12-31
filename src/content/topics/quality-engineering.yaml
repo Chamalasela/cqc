@@ -1,0 +1,4 @@
+name: Quality Engineering
+description: Building quality in across the whole delivery lifecycle rather than inspecting for it at the end.
+icon: badge-check
+order: 3

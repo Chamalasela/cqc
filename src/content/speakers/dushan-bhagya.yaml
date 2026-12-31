@@ -1,0 +1,9 @@
+name: 'Dushan Bhagya'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'QA Lead'
+    organization: 'Codegen International'
+    subject: 'Test automation tools and skills'
+    topics:
+      - test-automation

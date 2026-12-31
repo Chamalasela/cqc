@@ -1,0 +1,158 @@
+---
+import Search from '@lucide/astro/icons/search';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpeakerCard from '../../components/SpeakerCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterSelect from '../../components/FilterSelect.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import {
+  getFeaturedEdition,
+  getSpeakers,
+  getTopics,
+  speakerTopicIds,
+  speakerYears,
+} from '../../lib/content';
+
+const speakers = await getSpeakers();
+const topics = await getTopics();
+const featured = await getFeaturedEdition();
+
+const years = [...new Set(speakers.flatMap(speakerYears))].sort((a, b) => b - a);
+const usedTopics = new Set(speakers.flatMap(speakerTopicIds));
+const topicOptions = topics
+  .filter((t) => usedTopics.has(t.id))
+  .map((t) => ({ value: t.id, label: t.data.name }));
+const localities = new Set(speakers.map((s) => s.data.locality).filter(Boolean));
+const localityOptions = [
+  { value: 'local', label: 'Local (Sri Lanka)' },
+  { value: 'international', label: 'International' },
+].filter((o) => localities.has(o.value as 'local' | 'international'));
+
+const searchText = (s: (typeof speakers)[number]) =>
+  [
+    s.data.name,
+    s.data.country,
+    ...s.data.appearances.flatMap((a) => [a.jobTitle, a.organization, a.subject, a.sessionTitle]),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+const hasConfirmedUpcoming = speakers.some((s) =>
+  s.data.appearances.some((a) => a.confirmedUpcoming),
+);
+---
+
+<BaseLayout
+  title="Speakers"
+  description="A searchable directory of practitioners who have spoken at Colombo Quality Camp's Quality Week conferences. Filter by year, topic and location."
+>
+  <PageHero
+    eyebrow="Speakers"
+    title="The people who share their craft."
+    lead="Practitioners from Sri Lanka and around the world who have spoken at Quality Week."
+  />
+
+  <div class="on-light bg-paper py-14 sm:py-20" data-filter data-filter-noun="speakers">
+    <div class="container-page">
+      {!hasConfirmedUpcoming && (
+        <p
+          class="mb-8 rounded-md border border-night/15 bg-mist px-5 py-4 text-navy"
+          data-past-speakers-note
+        >
+          Everyone listed here is a <strong>past speaker</strong>. The {featured.data.title} lineup
+          has not been announced. Roles and organizations are shown as published in the year of each
+          talk and may have changed.
+        </p>
+      )}
+
+      <form
+        class="grid gap-4 rounded-md border border-line bg-white p-5 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end"
+        role="search"
+        aria-label="Search and filter speakers"
+        onsubmit="return false"
+      >
+        <div class="min-w-0">
+          <label for="filter-q" class="mb-1.5 block text-sm font-medium text-ink">
+            Search
+          </label>
+          <div class="relative">
+            <Search
+              class="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink-soft"
+              aria-hidden="true"
+            />
+            <input
+              id="filter-q"
+              type="search"
+              class="field pl-11"
+              placeholder="Name, organization or subject"
+              autocomplete="off"
+              data-filter-control="q"
+            />
+          </div>
+        </div>
+        <FilterSelect
+          name="year"
+          label="Conference year"
+          allLabel="All years"
+          options={years.map((y) => ({ value: String(y), label: `Quality Week ${y}` }))}
+        />
+        <FilterSelect name="topic" label="Topic" allLabel="All topics" options={topicOptions} />
+        {localityOptions.length > 0 && (
+          <FilterSelect
+            name="locality"
+            label="Location"
+            allLabel="All speakers"
+            options={localityOptions}
+          />
+        )}
+        <button type="button" class="btn btn-outline-dark" data-filter-reset>
+          Clear
+        </button>
+      </form>
+      <p class="mt-4 text-sm text-ink-soft" role="status" aria-live="polite" data-filter-count>
+        Showing {speakers.length} of {speakers.length} speakers
+      </p>
+      {localityOptions.length > 0 && (
+        <p class="mt-1 text-sm text-ink-soft">
+          The location filter only includes speakers whose location has been verified.
+        </p>
+      )}
+
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-speaker-list>
+        {speakers.map((speaker) => (
+          <li
+            data-filter-item
+            data-year={speakerYears(speaker).join(',')}
+            data-topic={speakerTopicIds(speaker).join(',')}
+            data-locality={speaker.data.locality ?? ''}
+            data-q={searchText(speaker)}
+          >
+            <SpeakerCard speaker={speaker} headingLevel="h2" />
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8" data-filter-empty hidden>
+        <EmptyState title="No speakers match your search">
+          <p>Try a different name, or clear the filters to see everyone.</p>
+          <p class="mt-5">
+            <button type="button" class="btn btn-night" data-filter-reset>
+              Clear filters
+            </button>
+          </p>
+        </EmptyState>
+      </div>
+    </div>
+  </div>
+
+  <CtaBand
+    title="Have something worth sharing?"
+    lead="We welcome first-time and experienced speakers alike. Tell us about the talk you would like to give."
+  />
+</BaseLayout>
+
+<script>
+  import '../../scripts/filter.ts';
+</script>

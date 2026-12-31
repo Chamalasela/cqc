@@ -1,0 +1,15 @@
+name: 'Júlio de Lima'
+locality: international
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'QA Manager'
+    organization: 'Capco'
+    subject: 'AI-driven approaches to API testing'
+    topics:
+      - ai-testing
+      - test-automation
+  - year: 2026
+    subject: 'Agentic AI and the changing QA job landscape in Sri Lanka (with Deep Barot)'
+    topics:
+      - ai-testing

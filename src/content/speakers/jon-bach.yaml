@@ -1,0 +1,8 @@
+name: 'Jon Bach'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Independent Consultant'
+    subject: '"Shifting out" in testing'
+    topics:
+      - test-strategy

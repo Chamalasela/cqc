@@ -1,0 +1,9 @@
+name: 'Saneth Abeykoon'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'QA Lead'
+    organization: 'eBuilder'
+    subject: 'Advancing QA for data pipelines (with Buddhika Tillekaratne)'
+    topics:
+      - quality-engineering

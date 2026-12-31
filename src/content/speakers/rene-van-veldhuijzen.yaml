@@ -1,0 +1,9 @@
+name: 'René van Veldhuijzen'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2026
+    jobTitle: 'Strategic Consultant'
+    organization: 'Squerist'
+    subject: 'A cultural lens on building trust in AI-driven systems'
+    topics:
+      - ai-testing

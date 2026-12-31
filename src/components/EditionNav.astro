@@ -1,0 +1,33 @@
+---
+import { getEditions } from '../lib/content';
+
+interface Props {
+  currentYear?: number;
+}
+const { currentYear } = Astro.props;
+const editions = await getEditions();
+---
+
+<nav aria-label="Quality Week editions by year" data-edition-nav>
+  <ul class="flex flex-wrap gap-2">
+    {editions.map((e) => {
+      const current = e.data.year === currentYear;
+      return (
+        <li>
+          <a
+            href={`/quality-week/${e.data.year}`}
+            aria-current={current ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center rounded-md border px-5 font-display text-base font-semibold transition-colors',
+              current
+                ? 'border-night bg-night text-white'
+                : 'border-night/25 bg-white text-night hover:border-night',
+            ]}
+          >
+            {e.data.year}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

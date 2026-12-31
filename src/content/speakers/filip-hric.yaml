@@ -1,0 +1,8 @@
+name: 'Filip Hric'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'DevRel, Tester, Developer and Consultant'
+    subject: 'Avoiding flaky tests'
+    topics:
+      - test-automation

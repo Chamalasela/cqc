@@ -1,0 +1,205 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getCollection, getEntries, getEntry } from 'astro:content';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import SpeakerCard from '../../components/SpeakerCard.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import {
+  EVENT_FORMAT_LABELS,
+  EVENT_TYPE_LABELS,
+  REGISTRATION_STATUS_LABELS,
+  getSite,
+  isUpcomingEvent,
+  type EventEntry,
+} from '../../lib/content';
+import { formatDateRange, formatTimeRange, timezoneLabel } from '../../lib/dates';
+import { eventSchema } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const events = await getCollection('events');
+  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  event: EventEntry;
+}
+const { event } = Astro.props;
+const ev = event.data;
+const site = await getSite();
+const upcoming = isUpcomingEvent(event);
+const speakers = await getEntries(ev.speakers);
+const resources = await getEntries(ev.resources);
+const edition = ev.edition ? await getEntry(ev.edition) : undefined;
+
+const canRegister = upcoming && ev.registrationStatus === 'open' && !!ev.registrationUrl;
+const time = formatTimeRange(ev.startTime, ev.endTime);
+const where = [ev.format && EVENT_FORMAT_LABELS[ev.format], ev.venue].filter(Boolean).join(' · ');
+const pageUrl = new URL(`/events/${event.id}`, Astro.site).href;
+const schema = eventSchema(
+  {
+    name: ev.title,
+    description: ev.description,
+    url: pageUrl,
+    startDate: ev.startDate,
+    endDate: ev.endDate,
+    startTime: ev.startTime,
+    endTime: ev.endTime,
+    timezone: ev.timezone,
+    format: ev.format,
+    venue: ev.venue,
+  },
+  site.name,
+  Astro.site!.origin,
+);
+---
+
+<BaseLayout
+  title={`${ev.title} — Event details`}
+  description={ev.description}
+  jsonLd={schema ?? []}
+>
+  <PageHero
+    eyebrow={`${EVENT_TYPE_LABELS[ev.type]} · ${upcoming ? 'Upcoming' : 'Past event'}`}
+    title={ev.title}
+    lead={ev.description}
+    breadcrumbs={[{ href: '/events', label: 'Events' }]}
+  />
+
+  <Section tone="white" id="details">
+    <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+      <div>
+        {ev.image && ev.imageAlt && (
+          <Image
+            src={ev.image}
+            alt={ev.imageAlt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            class="mb-10 w-full rounded-md"
+            loading="lazy"
+          />
+        )}
+        <h2 class="text-3xl font-semibold sm:text-4xl">About this event</h2>
+        <div class="mt-5 space-y-5 text-lg leading-relaxed text-ink-soft">
+          <p>{ev.description}</p>
+          {ev.details.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        {edition && (
+          <p class="mt-8">
+            <a href={`/quality-week/${edition.data.year}`} class="btn btn-night" data-edition-link>
+              {edition.data.title} conference page
+              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </p>
+        )}
+
+        {ev.agenda.length > 0 && (
+          <div class="mt-14">
+            <h2 class="text-3xl font-semibold">Agenda</h2>
+            <ol class="mt-6 border-t border-line">
+              {ev.agenda.map((item) => (
+                <li class="grid gap-2 border-b border-line py-5 sm:grid-cols-[8rem_1fr]">
+                  <p class="font-display font-medium text-brand-ink">{item.time}</p>
+                  <div>
+                    <h3 class="text-lg font-semibold">{item.title}</h3>
+                    {item.description && <p class="mt-1 text-ink-soft">{item.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+
+      <aside class="h-fit rounded-md border border-line bg-paper p-7" aria-label="Event details">
+        <dl class="space-y-5" data-event-facts>
+          <div>
+            <dt class="eyebrow text-xs text-brand-ink">Date</dt>
+            <dd class="mt-1 font-display text-lg font-medium">
+              {ev.startDate ? formatDateRange(ev.startDate, ev.endDate) : 'To be announced'}
+            </dd>
+          </div>
+          {time && (
+            <div>
+              <dt class="eyebrow text-xs text-brand-ink">Time</dt>
+              <dd class="mt-1 font-display text-lg font-medium">
+                {time}
+                {ev.endDate && ' daily'}
+                <span class="block text-sm font-normal text-ink-soft">
+                  {timezoneLabel(ev.timezone)}
+                </span>
+              </dd>
+            </div>
+          )}
+          {where && (
+            <div>
+              <dt class="eyebrow text-xs text-brand-ink">Format</dt>
+              <dd class="mt-1 font-display text-lg font-medium">{where}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="eyebrow text-xs text-brand-ink">Registration</dt>
+            <dd class="mt-1 font-display text-lg font-medium" data-registration-status>
+              {upcoming
+                ? REGISTRATION_STATUS_LABELS[ev.registrationStatus]
+                : 'This event has ended'}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-7 flex flex-col gap-3">
+          {canRegister && (
+            <a href={ev.registrationUrl} rel="noopener" class="btn btn-night" data-register>
+              Register <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
+          {ev.startDate && (
+            <a
+              href={`/events/${event.id}.ics`}
+              download={`${event.id}.ics`}
+              class="btn btn-outline-dark"
+              data-ics
+            >
+              <CalendarPlus class="h-4 w-4" aria-hidden="true" />
+              Download calendar file (.ics)
+            </a>
+          )}
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  {speakers.length > 0 && (
+    <Section tone="paper" id="speakers" eyebrow="Speakers" title="Who is speaking">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {speakers.map((speaker) => (
+          <li>
+            <SpeakerCard speaker={speaker} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  {resources.length > 0 && (
+    <Section tone="mist" id="resources" eyebrow="Resources" title="Recordings and materials">
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {resources.map((resource) => (
+          <li>
+            <ResourceCard resource={resource} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <CtaBand />
+</BaseLayout>

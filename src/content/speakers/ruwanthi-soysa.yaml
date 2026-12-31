@@ -1,0 +1,10 @@
+name: 'Ruwanthi Soysa'
+locality: local
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2026
+    jobTitle: 'Architect – Test Automation'
+    organization: '99x'
+    subject: 'Strategies that move quality beyond traditional approaches (with Garima Sarin)'
+    topics:
+      - quality-engineering

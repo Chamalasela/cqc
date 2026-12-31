@@ -1,0 +1,7 @@
+name: 'Deep Barot'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2026
+    subject: 'Agentic AI and the changing QA job landscape in Sri Lanka (with Júlio de Lima)'
+    topics:
+      - ai-testing

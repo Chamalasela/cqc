@@ -1,0 +1,9 @@
+name: 'Al Goodall'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2025
+    jobTitle: 'Test Manager'
+    organization: 'Chetwood Bank'
+    subject: "Understanding a company's needs"
+    topics:
+      - test-strategy

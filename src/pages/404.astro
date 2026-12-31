@@ -1,0 +1,26 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for could not be found."
+  noindex
+>
+  <PageHero
+    eyebrow="Error 404"
+    title="This page failed its acceptance test."
+    lead="The page you were looking for does not exist or has moved."
+  >
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="btn btn-mint">
+        Back to the homepage <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a href="/events" class="btn btn-outline-light">
+        See events
+      </a>
+    </div>
+  </PageHero>
+</BaseLayout>

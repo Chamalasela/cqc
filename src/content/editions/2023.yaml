@@ -1,0 +1,32 @@
+year: 2023
+title: Quality Week 2023
+stage: completed
+theme: 'The Next Frontier: Unveiling New Chapters of Software Quality'
+summary: >-
+  A five-day virtual conference inviting local and global practitioners to open new
+  chapters of software quality.
+intro:
+  - >-
+    Quality Week 2023 ran as five evening sessions online. The call for speakers
+    invited talks on strategy, automation, continuous testing, exploratory testing,
+    performance, security, accessibility and the impact of AI on software quality.
+startDate: 2023-11-20
+endDate: 2023-11-24
+dailyStartTime: '17:00'
+dailyEndTime: '18:30'
+format: virtual
+days: 5
+rosterComplete: false
+topics:
+  - test-strategy
+  - test-automation
+  - continuous-testing
+  - exploratory-testing
+  - ai-testing
+  - performance-engineering
+  - accessibility-testing
+  - security-testing
+topicsConfirmed: true
+sources:
+  - label: CQC post on Ministry of Testing, 14 September 2023
+    url: https://club.ministryoftesting.com/t/looking-for-some-speakers-for-an-online-conference-in-november-2023/70638
