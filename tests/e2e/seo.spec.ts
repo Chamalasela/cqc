@@ -78,7 +78,7 @@ test('homepage exposes Organization structured data', async ({ page }) => {
   expect(data['@type']).toBe('Organization');
   expect(data.name).toBe('Colombo Quality Camp');
   expect(data.email).toBe('contact@colomboqualitycamp.com');
-  expect(data.foundingDate).toBe('2020');
+  expect(data.foundingDate).toBe('2017');
   expect(data.sameAs).toContain('https://www.linkedin.com/company/colombo-quality-camp');
 });
 
