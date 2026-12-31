@@ -281,6 +281,14 @@ The build output is plain static files in `dist/`. Settings are the same on ever
 - **Netlify**: import the repository, set the build command and publish directory above, add `SITE_URL` under Site configuration → Environment variables.
 - **Cloudflare Pages**: create a Pages project from the repository, choose the Astro preset, add `SITE_URL` and `NODE_VERSION=24` under Settings → Environment variables.
 
+### Team preview on GitHub Pages
+
+Every push to `main` also publishes a preview at <https://chamalasela.github.io/cqc/> through `.github/workflows/pages.yml`. It is for the team to review changes, not the production site:
+
+- It is built with `BASE_PATH=/cqc`, because GitHub Pages serves the site from a sub-folder. A build step rewrites internal links to match (see `astro.config.mjs`). On a real domain, leave `BASE_PATH` unset.
+- Its `robots.txt` blocks search engines, so the preview does not compete with the real site.
+- To run it by hand: GitHub → Actions → "Preview on GitHub Pages" → Run workflow.
+
 After the first deployment: point the domain at the host, confirm `https://your-domain/robots.txt` and `/sitemap-index.xml` show the right address, and submit the sitemap in Google Search Console.
 
 ## Related documents

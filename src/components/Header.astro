@@ -8,7 +8,11 @@ import { getFeaturedEdition } from '../lib/content';
 
 const featured = await getFeaturedEdition();
 const ctaHref = `/quality-week/${featured.data.year}`;
-const { pathname } = Astro.url;
+// Strip the sub-folder prefix (set only on the GitHub Pages preview) before matching.
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname.startsWith(basePrefix)
+  ? Astro.url.pathname.slice(basePrefix.length) || '/'
+  : Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-40 border-b border-white/10 bg-night text-white" data-site-header>
