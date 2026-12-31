@@ -8,13 +8,12 @@ import { Image } from 'astro:assets';
 import TopicIcon from '../components/TopicIcon.astro';
 import PartnerBlock from '../components/PartnerBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getEditions, getFeaturedEdition, getPartners, getSite, getTopics } from '../lib/content';
+import { getFeaturedEdition, getPartners, getSite, getTopics } from '../lib/content';
 import { organizationSchema } from '../lib/schema';
 
 const site = await getSite();
 const topics = await getTopics();
 const featured = await getFeaturedEdition();
-const editions = (await getEditions()).filter((e) => e.data.stage === 'completed' && e.data.theme);
 // Team photo wall: picks up every image dropped into src/assets/team/.
 const teamPhotos = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>(
@@ -59,7 +58,7 @@ const values = [
 
 <BaseLayout
   title="About CQC"
-  description="Colombo Quality Camp is a community-driven platform established in 2020 in Colombo, Sri Lanka, for software quality professionals to share knowledge and organize events."
+  description="Colombo Quality Camp is a community-driven platform founded in 2017 in Colombo, Sri Lanka, for software quality professionals to share knowledge and organize events."
   jsonLd={organizationSchema(site, Astro.site!.origin)}
 >
   <PageHero
@@ -77,40 +76,35 @@ const values = [
     <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
       <div class="space-y-5 text-lg leading-relaxed text-ink-soft">
         <p>
-          Colombo Quality Camp was established in {site.foundedYear} in Colombo, Sri Lanka, by
-          people who care about how software is made. It began with a simple aim: to bring QA
-          engineers and software developers closer together and to act as a facilitator for
-          knowledge about emerging technologies and quality practices.
+          Colombo Quality Camp was founded in {site.foundedYear} in Colombo, Sri Lanka, by people
+          who care about how software is made. It began with a simple aim: to bring QA engineers and
+          software developers closer together and to act as a facilitator for knowledge about
+          emerging technologies and quality practices.
         </p>
         <p>
-          The same year, the community organized its first Quality Week. The conference has grown
-          into a meeting point for practitioners in Sri Lanka and speakers from around the world,
-          and the community continues to be driven by the people who take part in it.
+          It started with code camps and knowledge sharing sessions, and went on to run sessions
+          together with companies. In {site.qualityWeekSince}, the community organized its first
+          Quality Week. The conference has grown into a meeting point for practitioners in Sri Lanka
+          and speakers from around the world, and the community continues to be driven by the people
+          who take part in it.
         </p>
       </div>
-      <ol class="border-l-2 border-night/15 pl-6" aria-label="Timeline">
-        <li class="relative pb-7">
-          <span
-            class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full bg-brand"
-            aria-hidden="true"
-          ></span>
-          <p class="font-display text-2xl font-semibold text-night">{site.foundedYear}</p>
-          <p class="mt-1 text-ink-soft">
-            Colombo Quality Camp is established; Quality Week begins.
-          </p>
-        </li>
-        {[...editions].reverse().map((e) => (
+      <ol class="border-l-2 border-night/15 pl-6" aria-label="Timeline" data-timeline>
+        {site.milestones.map((milestone) => (
           <li class="relative pb-7">
             <span
               class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full bg-brand"
               aria-hidden="true"
             />
-            <p class="font-display text-2xl font-semibold text-night">{e.data.year}</p>
+            <p class="font-display text-xl font-semibold text-night">{milestone.when}</p>
             <p class="mt-1 text-ink-soft">
-              <a href={`/quality-week/${e.data.year}`} class="link">
-                {e.data.title}
-              </a>
-              : {e.data.theme}
+              {milestone.href ? (
+                <a href={milestone.href} class="link">
+                  {milestone.text}
+                </a>
+              ) : (
+                milestone.text
+              )}
             </p>
           </li>
         ))}
@@ -119,7 +113,7 @@ const values = [
             class="absolute top-1.5 -left-[1.95rem] h-3 w-3 rounded-full border-2 border-brand bg-white"
             aria-hidden="true"
           ></span>
-          <p class="font-display text-2xl font-semibold text-night">{featured.data.year}</p>
+          <p class="font-display text-xl font-semibold text-night">{featured.data.year}</p>
           <p class="mt-1 text-ink-soft">
             <a href={`/quality-week/${featured.data.year}`} class="link">
               {featured.data.title}
@@ -175,7 +169,7 @@ const values = [
   <Section tone="mist" id="quality-week" eyebrow="Quality Week" title="Our flagship initiative">
     <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
       <p class="text-lg leading-relaxed text-ink-soft">
-        Quality Week is the community’s annual conference, organized since {site.foundedYear}.
+        Quality Week is the community’s annual conference, first held in {site.qualityWeekSince}.
         Recent editions have run as five evening sessions, bringing local and international speakers
         together around a shared theme — from new chapters of software quality in 2023 to quality in
         the age of intelligence in 2026.

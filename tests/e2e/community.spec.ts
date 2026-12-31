@@ -47,19 +47,20 @@ test.describe('contact information', () => {
 });
 
 test.describe('get involved', () => {
-  test('offers the five participation pathways, each with a real action', async ({ page }) => {
+  test('offers the six participation pathways, each with a real action', async ({ page }) => {
     await page.goto('/get-involved');
     const pathways = page.locator('[data-pathways] > li');
-    await expect(pathways).toHaveCount(5);
+    await expect(pathways).toHaveCount(6);
     await expect(pathways.getByRole('heading')).toHaveText([
       'Become a speaker',
       'Volunteer',
       'Attend events',
       'Share educational content',
       'Become a community partner',
+      'Arrange corporate training',
     ]);
 
-    for (const id of ['speak', 'volunteer', 'share', 'partner']) {
+    for (const id of ['speak', 'volunteer', 'share', 'partner', 'training']) {
       await expect(page.locator(`#${id} a.btn`)).toHaveAttribute(
         'href',
         new RegExp(`^mailto:${CONTACT_EMAIL.replace('.', '\\.')}\\?subject=`),
@@ -77,7 +78,26 @@ test.describe('about', () => {
     for (const id of ['history', 'purpose', 'values', 'focus', 'quality-week', 'partner']) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator('#history')).toContainText('2020');
+    await expect(page.locator('#history')).toContainText('founded in 2017');
+    await expect(page.locator('#history')).not.toContainText('2020');
+
+    // The timeline lists the organizer-confirmed milestones in order, then the upcoming edition.
+    const timeline = page.locator('[data-timeline] > li');
+    await expect(timeline).toHaveCount(9);
+    await expect(timeline.locator('p:first-of-type')).toHaveText([
+      '2017',
+      'September 2017',
+      'December 2018',
+      'August 2019',
+      'November 2021',
+      'January 2023',
+      'November 2023',
+      'February 2026',
+      '2027',
+    ]);
+    await expect(
+      timeline.nth(4).getByRole('link', { name: 'First Quality Week.' }),
+    ).toHaveAttribute('href', '/quality-week/2021');
     await expect(page.locator('[data-partner="99x"]')).toBeVisible();
   });
 
@@ -121,10 +141,10 @@ test.describe('homepage', () => {
     ).toHaveAttribute('href', '/get-involved');
   });
 
-  test('shows exactly the four verified community facts', async ({ page }) => {
+  test('shows exactly the six organizer-confirmed community facts', async ({ page }) => {
     const facts = page.locator('[data-impact] > div');
-    await expect(facts).toHaveCount(4);
-    await expect(facts.locator('dd')).toHaveText(['2020', 'Since 2020', '15', '5']);
+    await expect(facts).toHaveCount(6);
+    await expect(facts.locator('dd')).toHaveText(['2017', '23', '21', '5', '1.6K', '1.3K']);
   });
 
   test('features Quality Week 2027 as coming soon without invented details', async ({ page }) => {

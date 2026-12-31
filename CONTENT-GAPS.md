@@ -22,8 +22,8 @@ Information that needs confirmation, approval or assets from the Colombo Quality
 
 ## History to verify
 
-13. **Edition count.** The 2023 call for speakers describes 2023 as the fourth consecutive year (2020–2023). A 2025 article calls 2025 the fifth year. Was there a 2024 edition? The site lists none.
-14. **Quality Week 2020, 2021, 2022 and 2024**: dates, themes, formats, speakers. Only a day 5 recording is known for 2021; the other years have no page.
+13. **Edition count.** The organizers give November 2021 as the first Quality Week and February 2026 as the fifth. The site has pages for four editions (2021, 2023, 2025, 2026), so one edition has no page. Which year was it (2022 or 2024)? Separately, the 2023 call for speakers describes 2023 as the fourth consecutive year, which does not fit a 2021 start.
+14. **Quality Week 2021 and the edition with no page**: dates, themes, formats, speakers. Only a day 5 recording is known for 2021.
 15. **Quality Week 2023 speakers and sessions.** None were found in the sources.
 16. **Complete speaker rosters** for 2025 and 2026. The site lists 14 names for each and says they are a selection. 2026 had 15 speakers, so at least one name is missing.
 17. **Which 2026 speakers were local and which international.** The press gives only the totals (11 and 4).
@@ -40,10 +40,13 @@ Information that needs confirmation, approval or assets from the Colombo Quality
 25. **Event photography** from genuine CQC events, with permission to publish. The site uses abstract graphics only; no photographs were invented.
 26. **Speaker portraits, biographies and LinkedIn links**, each approved by the speaker. Initials are shown for everyone at present.
 27. **Organizing team names.** By the site owner's decision, no team names or roles are published; the About page shows photos only.
-28. **Facebook page address.** The press mentions a CQC Facebook page but gives no link.
+28. **Facebook page address.** The homepage shows the Facebook follower count, but no link to the page, because its address has not been supplied.
 29. **Remaining recordings**: Quality Week 2026 days 1 and 4, 2025 days 1–4, and earlier years, if published.
 30. **Other resources**: slides, articles, tutorials and workshop materials. The library has recordings only.
 31. **Other sessions.** The list of knowledge sharing sessions and other non-Quality-Week events (title, date, time, format, speakers, recording links). The "Knowledge sharing session" event type is ready for them.
+
+    The organizers count 23 sessions and 21 international speakers in total, and the timeline names four early sessions (CodeSpecJS, HEX, SANA Commerce, Gapstars). None of these has an event page yet. "HEX" and the nature of the "internal collaboration" are shown as supplied; please confirm the wording.
+
 32. **Application forms** for speakers, volunteers and partners. Until they exist, the Get Involved page uses email links.
 
 ## Decisions for the organizers
@@ -51,3 +54,4 @@ Information that needs confirmation, approval or assets from the Colombo Quality
 33. **Privacy notice.** The site sets no cookies and runs no analytics. If analytics or forms are added later, a privacy notice will be needed.
 34. **Scheduled rebuilds.** Events move from upcoming to past when the site is rebuilt. Decide between a daily automatic rebuild and rebuilding by hand after each event.
 35. **Manual accessibility review.** Automated checks pass, but a screen reader and keyboard review by a person is advisable before claiming WCAG 2.2 AA.
+36. **Figures that go out of date.** The homepage counts (sessions, international speakers, editions, followers) were supplied on 31 December 2026 and are typed into `src/content/site/config.yaml`. Decide who updates them and how often. The LinkedIn page still shows "Founded: 2020" while the site now says 2017.
