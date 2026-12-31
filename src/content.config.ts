@@ -46,6 +46,7 @@ export const eventTypes = [
   'workshop',
   'meetup',
   'training',
+  'leadership-forum',
 ] as const;
 export const resourceTypes = [
   'recording',
@@ -210,10 +211,18 @@ const events = defineCollection({
         title: z.string(),
         type: z.enum(eventTypes),
         description: z.string(),
+        /** Optional theme and tagline, shown on the event page as written. */
+        theme: z.string().optional(),
+        tagline: z.string().optional(),
         details: z.array(z.string()).default([]),
         /** First day (and last day for multi-day events). Leave out until confirmed. */
         startDate: isoDate.optional(),
         endDate: isoDate.optional(),
+        /** For a past event whose exact day is not recorded: the month, as YYYY-MM. */
+        month: z
+          .string()
+          .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM')
+          .optional(),
         /** Daily start/end in the event timezone. */
         startTime: time24h.optional(),
         endTime: time24h.optional(),
@@ -221,8 +230,18 @@ const events = defineCollection({
         format: z.enum(['online', 'in-person', 'hybrid']).optional(),
         venue: z.string().optional(),
         speakers: z.array(reference('speakers')).default([]),
+        /** People who presented but have no page in the speakers directory. */
+        presenters: z
+          .array(
+            z.object({
+              name: z.string(),
+              jobTitle: z.string().optional(),
+              organization: z.string().optional(),
+            }),
+          )
+          .default([]),
         registrationStatus: z
-          .enum(['not-open', 'open', 'closed', 'not-required'])
+          .enum(['not-open', 'open', 'closed', 'not-required', 'invite-only'])
           .default('not-open'),
         registrationUrl: httpsUrl.optional(),
         image: image().optional(),
@@ -247,9 +266,10 @@ const events = defineCollection({
         'registrationStatus "open" requires registrationUrl',
       )
       .refine((e) => !e.image || !!e.imageAlt, 'image requires imageAlt')
+      .refine((e) => !e.month || !e.startDate, 'Give either startDate or month, not both')
       .refine(
-        (e) => !!e.startDate || e.upcoming !== undefined,
-        'Undated events must set upcoming: true or false',
+        (e) => !!e.startDate || !!e.month || e.upcoming !== undefined,
+        'Undated events must set month (YYYY-MM) or upcoming: true or false',
       ),
 });
 

@@ -19,6 +19,7 @@ body:
         - Workshop
         - Community meetup
         - Technical training
+        - Leadership forum
         - Conference
     validations:
       required: true

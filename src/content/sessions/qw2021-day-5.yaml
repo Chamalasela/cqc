@@ -1,6 +1,15 @@
 title: 'Product Quality and Its Role in Building a Winning Product'
 year: 2021
 day: 5
+date: 2021-11-05
+startTime: '17:00'
+endTime: '18:00'
+description: Panel discussion.
+speakers:
+  - suren-rodrigo
+  - isuru-senadheera
+  - tharindra-jayamaha
+  - samra-aman
 topics:
   - quality-engineering
 recording: quality-week-2021-day-5

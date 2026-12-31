@@ -53,8 +53,10 @@ milestones:
     text: Colombo Quality Camp is founded.
   - when: September 2017
     text: First code camp, “Introduction to CodeSpecJS”.
+    href: /events/introduction-to-codespecjs
   - when: December 2018
     text: First internal collaboration, with HEX — “For a Few Bugs More”.
+    href: /events/for-a-few-bugs-more
   - when: August 2019
     text: First corporate paid session, “API testing for SANA Commerce”.
   - when: November 2021

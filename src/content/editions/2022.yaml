@@ -1,0 +1,19 @@
+# Programme as printed on the official Quality Week '22 poster (see SOURCES.md).
+# The poster does not say whether the event was online or in person, so no format is set.
+year: 2022
+title: Quality Week 2022
+stage: completed
+summary: >-
+  Five evenings in November 2022, with two talks each day from local and
+  international practitioners.
+intro:
+  - >-
+    Quality Week 2022 ran from 14 to 18 November 2022. Each evening had two
+    half-hour talks, on subjects from user experience and usability testing to
+    performance testing, testing in DevOps and building test organizations.
+startDate: 2022-11-14
+endDate: 2022-11-18
+dailyStartTime: '17:00'
+dailyEndTime: '18:15'
+days: 5
+rosterComplete: true

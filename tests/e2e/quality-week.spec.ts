@@ -5,7 +5,7 @@ const ARCHIVE = [
     year: 2026,
     theme: 'Quality in the Age of Intelligence',
     dates: '16–20 February 2026',
-    speakers: 14,
+    speakers: 15,
   },
   {
     year: 2025,
@@ -144,6 +144,55 @@ for (const edition of ARCHIVE) {
     });
   });
 }
+
+// Editions documented from their official posters: no theme, but a full programme.
+for (const edition of [
+  { year: 2022, dates: '14–18 November 2022', time: '5:00 PM – 6:15 PM', sessions: 10 },
+  { year: 2021, dates: '1–5 November 2021', time: '5:00 PM – 6:00 PM', sessions: 5 },
+]) {
+  test(`Quality Week ${edition.year} shows its dates, full programme and ten speakers`, async ({
+    page,
+  }) => {
+    await page.goto(`/quality-week/${edition.year}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      `Quality Week ${edition.year}`,
+    );
+    await expect(page.locator('[data-edition-theme]')).toHaveCount(0);
+    await expect(page.locator('[data-edition-facts]')).toContainText(edition.dates);
+    await expect(page.locator('[data-edition-facts]')).toContainText(edition.time);
+    await expect(page.locator('[data-edition-status]')).toHaveText('Completed');
+    await expect(page.locator('[data-register]')).toHaveCount(0);
+
+    await expect(page.locator('[data-edition-speakers]').getByRole('listitem')).toHaveCount(10);
+    await expect(page.locator('#speakers')).not.toContainText('not a complete roster');
+    await expect(page.locator('[data-edition-agenda] > li')).toHaveCount(edition.sessions);
+  });
+}
+
+test('Quality Week 2022 lists two talks a day in time order', async ({ page }) => {
+  await page.goto('/quality-week/2022');
+  const agenda = page.locator('[data-edition-agenda] > li');
+  await expect(agenda.nth(0)).toContainText('Assuring the User Experience');
+  await expect(agenda.nth(0)).toContainText('5:00 PM – 5:30 PM');
+  await expect(agenda.nth(1)).toContainText('Siloed Testing to Agile Testing');
+  await expect(agenda.nth(1)).toContainText('5:45 PM – 6:15 PM');
+  await expect(agenda.nth(9).getByRole('link', { name: 'Huib Schoots' })).toHaveAttribute(
+    'href',
+    '/speakers/huib-schoots',
+  );
+});
+
+test('Quality Week 2021 closes with the recorded panel discussion', async ({ page }) => {
+  await page.goto('/quality-week/2021');
+  const last = page.locator('[data-edition-agenda] > li').nth(4);
+  await expect(last).toContainText('Product Quality and Its Role in Building a Winning Product');
+  await expect(last).toContainText('Panel discussion');
+  await expect(last.getByRole('link', { name: /Watch recording/ })).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/watch?v=SbJBN-HSHb4',
+  );
+  await expect(page.locator('[data-edition-facts]')).toContainText('Zoom');
+});
 
 test('Quality Week 2026 reports 11 international and 4 local speakers and links recordings', async ({
   page,

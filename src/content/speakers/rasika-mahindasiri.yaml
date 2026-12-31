@@ -1,0 +1,9 @@
+name: 'Rasika Mahindasiri'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Senior Manager, UX'
+    organization: '99x'
+    sessionTitle: 'Assuring the User Experience'
+    topics:
+      - quality-engineering
