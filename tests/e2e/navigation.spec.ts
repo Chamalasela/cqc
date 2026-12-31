@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { MAIN_PAGES, isDesktopNav } from './helpers';
+import { MAIN_PAGES, RESPONSIVE, isDesktopNav } from './helpers';
 
-test.describe('main navigation', () => {
+test.describe('main navigation', { tag: RESPONSIVE }, () => {
   test('desktop navigation reaches every main page', async ({ page }) => {
     test.skip(!isDesktopNav(page), 'desktop navigation bar is only shown on wide screens');
     await page.goto('/');
@@ -77,7 +77,7 @@ test.describe('main navigation', () => {
   });
 });
 
-test.describe('mobile navigation', () => {
+test.describe('mobile navigation', { tag: RESPONSIVE }, () => {
   test.beforeEach(async ({ page }) => {
     test.skip(isDesktopNav(page), 'menu button is only shown below the desktop breakpoint');
     await page.goto('/');

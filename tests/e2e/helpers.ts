@@ -16,6 +16,19 @@ export function allRoutes(): string[] {
   return [...new Set(routes)].sort();
 }
 
+/** Tag for tests that also run at tablet and mobile sizes (see playwright.config.ts). */
+export const RESPONSIVE = '@responsive';
+
+/**
+ * Tags for a per-page test. Every page is checked on desktop. On tablet and mobile
+ * one page per layout is enough: all speaker profiles share one template, so only
+ * the first is tagged. Events and editions differ in shape, so all of them are.
+ */
+export function pageTags(route: string, routes: string[]): string[] {
+  const firstSpeaker = routes.find((r) => r.startsWith('/speakers/'));
+  return route.startsWith('/speakers/') && route !== firstSpeaker ? [] : [RESPONSIVE];
+}
+
 /**
  * The eight top-level pages. `nav: null` means the page is not in the main menu:
  * the home page (reached through the logo) and the speakers directory (reached

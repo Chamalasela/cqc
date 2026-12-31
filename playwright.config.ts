@@ -9,8 +9,13 @@ const baseURL = `http://localhost:${PORT}`;
  * so run `npm run build` first (CI and `npm run verify` do this).
  *
  * - unit     pure logic (edition stages, calendar files), no browser
- * - desktop / tablet / mobile   the full end-to-end suite at three viewport sizes
+ * - desktop           the full end-to-end suite
+ * - tablet / mobile   only the tests tagged @responsive: the ones whose result can
+ *                     change with screen size (menus, layout, contrast, touch targets).
+ *                     Content does not change with the viewport, so it is checked once.
  */
+const RESPONSIVE = /@responsive/;
+
 export default defineConfig({
   testDir: './tests',
   testIgnore: 'external/**',
@@ -32,11 +37,13 @@ export default defineConfig({
     {
       name: 'tablet',
       testMatch: 'e2e/**/*.spec.ts',
+      grep: RESPONSIVE,
       use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1180 }, hasTouch: true },
     },
     {
       name: 'mobile',
       testMatch: 'e2e/**/*.spec.ts',
+      grep: RESPONSIVE,
       use: { ...devices['Pixel 7'] },
     },
   ],

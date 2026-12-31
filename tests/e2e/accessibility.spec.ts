@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { allRoutes, isDesktopNav } from './helpers';
+import { RESPONSIVE, allRoutes, isDesktopNav, pageTags } from './helpers';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -14,15 +14,17 @@ function summarize(violations: Awaited<ReturnType<AxeBuilder['analyze']>>['viola
 }
 
 test.describe('automated accessibility checks (axe-core, WCAG 2.2 A/AA rules)', () => {
-  for (const route of allRoutes()) {
-    test(`${route} has no detectable violations`, async ({ page }) => {
+  const routes = allRoutes();
+  for (const route of routes) {
+    const tag = pageTags(route, routes);
+    test(`${route} has no detectable violations`, { tag }, async ({ page }) => {
       await page.goto(route);
       const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
       expect(summarize(results.violations)).toEqual([]);
     });
   }
 
-  test('open mobile menu has no detectable violations', async ({ page }) => {
+  test('open mobile menu has no detectable violations', { tag: RESPONSIVE }, async ({ page }) => {
     test.skip(isDesktopNav(page), 'menu button is only shown below the desktop breakpoint');
     await page.goto('/');
     await page.getByRole('button', { name: 'Open menu' }).click();
@@ -30,15 +32,19 @@ test.describe('automated accessibility checks (axe-core, WCAG 2.2 A/AA rules)', 
     expect(summarize(results.violations)).toEqual([]);
   });
 
-  test('filtered empty state has no detectable violations', async ({ page }) => {
-    await page.goto('/resources?type=slides');
-    await expect(page.locator('[data-filter-empty]')).toBeVisible();
-    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-    expect(summarize(results.violations)).toEqual([]);
-  });
+  test(
+    'filtered empty state has no detectable violations',
+    { tag: RESPONSIVE },
+    async ({ page }) => {
+      await page.goto('/resources?type=slides');
+      await expect(page.locator('[data-filter-empty]')).toBeVisible();
+      const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+      expect(summarize(results.violations)).toEqual([]);
+    },
+  );
 });
 
-test.describe('keyboard and motion', () => {
+test.describe('keyboard and motion', { tag: RESPONSIVE }, () => {
   test('interactive elements show a visible focus indicator', async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('Tab'); // skip link
