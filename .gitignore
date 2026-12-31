@@ -17,6 +17,9 @@ playwright-report/
 test-results/
 blob-report/
 
+# personal Claude Code settings (shared ones in .claude/settings.json are committed)
+.claude/settings.local.json
+
 # OS / editor
 .DS_Store
 Thumbs.db

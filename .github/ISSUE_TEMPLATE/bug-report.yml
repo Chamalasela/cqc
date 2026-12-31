@@ -1,0 +1,35 @@
+name: Report a problem
+description: Something on the website is broken, wrong or hard to use.
+title: 'Problem: '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://chamalasela.github.io/cqc/speakers
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What you did, what you expected and what happened. For a factual error, include the correct information and its source.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android phone, Chrome
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Incorrect or outdated information
+        - Something does not work
+        - Layout or display
+        - Accessibility (keyboard, screen reader, contrast)
+        - Broken link
+        - Other

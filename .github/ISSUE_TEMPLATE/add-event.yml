@@ -1,0 +1,69 @@
+name: Add an event or session
+description: A knowledge sharing session, webinar, workshop, meetup, training or conference.
+title: 'Event: '
+labels: [content, event]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Knowledge sharing session
+        - Webinar
+        - Workshop
+        - Community meetup
+        - Technical training
+        - Conference
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date and time
+      description: Sri Lanka time unless you say otherwise. Write "not confirmed" if it is not fixed yet.
+      placeholder: 14 May 2027, 6:00 PM to 7:30 PM
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options:
+        - Online
+        - In person
+        - Hybrid
+        - Not decided
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences for the event page.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Speakers, venue, registration link, recording link
+      description: Whatever is confirmed. Leave out what is not.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where this is published or who confirmed it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The information above is confirmed, not guessed.
+          required: true
+        - label: Anyone named or pictured has agreed to appear on the website.
+          required: true

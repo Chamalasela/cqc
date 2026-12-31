@@ -1,0 +1,48 @@
+name: Add or update a speaker
+description: Publish a speaker, or add a talk to an existing speaker.
+title: 'Speaker: '
+labels: [content, speaker]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Full name
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: Event and year
+      placeholder: Quality Week 2027
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Job title and organization at the time
+      description: Leave empty if not known. It is recorded per year and not updated later.
+  - type: input
+    id: session
+    attributes:
+      label: Session title or talk subject
+  - type: textarea
+    id: extras
+    attributes:
+      label: Optional details
+      description: Approved biography, LinkedIn link, country. Attach an approved portrait by dragging it here.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Where this is published or who confirmed it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The information above is confirmed, not guessed.
+          required: true
+        - label: Anyone named or pictured has agreed to appear on the website.
+          required: true

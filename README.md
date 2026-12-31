@@ -11,6 +11,7 @@ It is a static site: fast, cheap to host, no database, no backend. Organizers up
 - [Design system](#design-system)
 - [Quality checks](#quality-checks)
 - [Deployment](#deployment)
+- [Contributing](#contributing)
 - [Related documents](#related-documents)
 
 ## Quick start
@@ -291,7 +292,18 @@ Every push to `main` also publishes a preview at <https://chamalasela.github.io/
 
 After the first deployment: point the domain at the host, confirm `https://your-domain/robots.txt` and `/sitemap-index.xml` show the right address, and submit the sitemap in Google Search Console.
 
+## Contributing
+
+This is a community project and contributions are welcome through pull requests. Start with [CONTRIBUTING.md](CONTRIBUTING.md). In short: branch from `main`, make one focused change, run `npm run verify`, open a pull request and fill in the template. CI must pass and a maintainer reviews before the squash-merge.
+
+AI coding tools are welcome and follow the shared rules in [AGENTS.md](AGENTS.md). Maintainers: the one-time GitHub settings are in [docs/maintainers.md](docs/maintainers.md).
+
+The code is under the [MIT License](LICENSE). Content, photos and logos are not; see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
 ## Related documents
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): how to take part.
+- [AGENTS.md](AGENTS.md): rules for AI coding tools.
 
 - [SOURCES.md](SOURCES.md): where every published fact comes from.
 - [CONTENT-GAPS.md](CONTENT-GAPS.md): what still needs confirmation or assets from the organizers.

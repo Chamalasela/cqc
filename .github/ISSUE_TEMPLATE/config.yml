@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private request (remove my photo or details, privacy or security concern)
+    url: mailto:contact@colomboqualitycamp.com
+    about: Please email the organizers instead of opening a public issue.
+  - name: Official announcements
+    url: https://www.linkedin.com/company/colombo-quality-camp
+    about: Event news is published on the Colombo Quality Camp LinkedIn page first.

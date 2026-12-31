@@ -1,0 +1,51 @@
+name: Add a recording or resource
+description: A session recording, slides, article, tutorial or workshop material.
+title: 'Resource: '
+labels: [content, resource]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Public link
+      description: The link must open without signing in.
+      placeholder: https://www.youtube.com/watch?v=...
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Conference recording
+        - Presentation slides
+        - Article
+        - Tutorial
+        - Workshop material
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: Event and year
+      placeholder: Quality Week 2027, Day 1
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Speakers and topics
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The information above is confirmed, not guessed.
+          required: true
+        - label: Anyone named or pictured has agreed to appear on the website.
+          required: true
