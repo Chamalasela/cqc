@@ -7,6 +7,7 @@ import HeartHandshake from '@lucide/astro/icons/heart-handshake';
 import Ticket from '@lucide/astro/icons/ticket';
 import PenLine from '@lucide/astro/icons/pen-line';
 import Handshake from '@lucide/astro/icons/handshake';
+import Presentation from '@lucide/astro/icons/presentation';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
@@ -56,6 +57,14 @@ const pathways = [
     text: 'Organizations, universities and other communities can support events and help more people take part.',
     how: 'Introduce your organization and how you would like to collaborate.',
     action: { label: 'Discuss a partnership by email', href: mail('Community partnership') },
+  },
+  {
+    id: 'training',
+    icon: Presentation,
+    title: 'Arrange corporate training',
+    text: 'Colombo Quality Camp also runs training sessions for companies, alongside its community events.',
+    how: 'Tell us about your team and the topics you would like covered.',
+    action: { label: 'Ask about training by email', href: mail('Corporate training') },
   },
 ];
 ---

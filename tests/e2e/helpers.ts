@@ -16,13 +16,17 @@ export function allRoutes(): string[] {
   return [...new Set(routes)].sort();
 }
 
-/** The eight top-level pages required by the information architecture. */
+/**
+ * The eight top-level pages. `nav: null` means the page is not in the main menu:
+ * the home page (reached through the logo) and the speakers directory (reached
+ * from the home page and from each Quality Week edition).
+ */
 export const MAIN_PAGES = [
   { path: '/', nav: null, heading: /Engineering a better quality future/i },
   { path: '/about', nav: 'About', heading: /quality engineering community/i },
   { path: '/quality-week', nav: 'Quality Week', heading: /^Quality Week$/ },
   { path: '/events', nav: 'Events', heading: /Learn together/i },
-  { path: '/speakers', nav: 'Speakers', heading: /share their craft/i },
+  { path: '/speakers', nav: null, heading: /share their craft/i },
   { path: '/resources', nav: 'Resources', heading: /Knowledge, shared freely/i },
   { path: '/get-involved', nav: 'Get Involved', heading: /made by the people in it/i },
   { path: '/contact', nav: 'Contact', heading: /Say hello/i },

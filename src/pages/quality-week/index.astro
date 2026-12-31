@@ -18,12 +18,12 @@ const strategic = (await getPartners()).filter((p) => p.data.tier === 'strategic
 
 <BaseLayout
   title="Quality Week"
-  description="Quality Week is the annual conference of Colombo Quality Camp, organized since 2020. Explore the upcoming edition and the archive of past conferences."
+  description="Quality Week is the annual conference of Colombo Quality Camp, first held in 2021. Explore the upcoming edition and the archive of past conferences."
 >
   <PageHero
     eyebrow="The annual conference"
     title="Quality Week"
-    lead={`Five evenings of talks from quality engineering practitioners in Sri Lanka and around the world. Organized by the community since ${site.foundedYear}.`}
+    lead={`Five evenings of talks from quality engineering practitioners in Sri Lanka and around the world. Organized by the community since ${site.qualityWeekSince}.`}
   />
 
   <section class="on-light bg-mist py-16 sm:py-24" aria-labelledby="next-heading">

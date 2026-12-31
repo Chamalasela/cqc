@@ -29,6 +29,17 @@ test.describe('main navigation', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(MAIN_PAGES[0].heading);
   });
 
+  test('speakers directory is not in the menus but is reachable from the home page', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(
+      page.getByRole('banner').locator('a[href="/speakers"], a[href$="/speakers"]'),
+    ).toHaveCount(0);
+    await page.locator('main a[href$="/speakers"]').first().click();
+    await expect(page).toHaveURL(/\/speakers\/?$/);
+  });
+
   test('header call-to-action leads to Quality Week 2027', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) < 640, 'CTA lives in the menu on small screens');
     await page.goto('/');
@@ -104,8 +115,8 @@ test.describe('mobile navigation', () => {
     await toggle.focus();
     await page.keyboard.press('Enter');
     const panel = page.getByRole('navigation', { name: 'Mobile' });
-    await panel.getByRole('link', { name: 'Speakers', exact: true }).click();
-    await expect(page).toHaveURL(/\/speakers\/?$/);
+    await panel.getByRole('link', { name: 'Resources', exact: true }).click();
+    await expect(page).toHaveURL(/\/resources\/?$/);
     await expect(page.getByRole('navigation', { name: 'Mobile' })).toBeHidden();
   });
 
