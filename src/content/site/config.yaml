@@ -7,7 +7,9 @@ description: >-
   Colombo Quality Camp is a community-driven platform from Sri Lanka where software
   quality professionals share knowledge, host events and learn together. Home of the
   annual Quality Week conference.
-foundedYear: 2020
+foundedYear: 2017
+# The year of the first Quality Week.
+qualityWeekSince: 2021
 location: Colombo, Sri Lanka
 email: contact@colomboqualitycamp.com
 
@@ -25,15 +27,46 @@ announcementsUrl: https://www.linkedin.com/company/colombo-quality-camp
 # Homepage "community impact" figures. Every figure must have a source —
 # never add participant counts, reach or ratings that are not verified.
 impact:
-  - value: '2020'
-    label: The year Colombo Quality Camp was established
-    source: CQC LinkedIn company page
-  - value: Since 2020
-    label: Quality Week has been organized by the community
-    source: CQC post on Ministry of Testing, September 2023
-  - value: '15'
-    label: Local and international speakers at Quality Week 2026
-    source: Hiru News and Daily Mirror, February 2026
+  - value: '2017'
+    label: The year Colombo Quality Camp was founded
+    source: Organizers, December 2026
+  - value: '23'
+    label: Sessions conducted since the community began
+    source: Organizers, December 2026
+  - value: '21'
+    label: International speakers have presented
+    source: Organizers, December 2026
   - value: '5'
-    label: Days of sessions at Quality Week 2026
-    source: Hiru News and Daily Mirror, February 2026
+    label: Quality Week editions, the fifth held in February 2026
+    source: Organizers, December 2026
+  - value: 1.6K
+    label: Followers on Facebook
+    source: Organizers, December 2026
+  - value: 1.3K
+    label: Followers on LinkedIn
+    source: Organizers, December 2026
+
+# The timeline on the About page, oldest first. `when` is shown as written;
+# `href` is optional and must be a page on this site.
+milestones:
+  - when: '2017'
+    text: Colombo Quality Camp is founded.
+  - when: September 2017
+    text: First code camp, “Introduction to CodeSpecJS”.
+    href: /events/introduction-to-codespecjs
+  - when: December 2018
+    text: First internal collaboration, with HEX — “For a Few Bugs More”.
+    href: /events/for-a-few-bugs-more
+  - when: August 2019
+    text: First corporate paid session, “API testing for SANA Commerce”.
+  - when: November 2021
+    text: First Quality Week.
+    href: /quality-week/2021
+  - when: January 2023
+    text: First corporate collaboration, with Gapstars — “API automation with Postman”.
+  - when: November 2023
+    text: First paid Quality Week.
+    href: /quality-week/2023
+  - when: February 2026
+    text: Fifth Quality Week.
+    href: /quality-week/2026

@@ -1,0 +1,9 @@
+name: 'Chandima Athapattu'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Head of Software Quality Engineering'
+    organization: 'Zone24x7'
+    sessionTitle: 'Non-Functional Testing — Quality 2.0'
+    topics:
+      - performance-engineering

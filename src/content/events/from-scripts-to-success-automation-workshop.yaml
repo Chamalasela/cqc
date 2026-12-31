@@ -1,0 +1,24 @@
+title: 'From Scripts to Success: Embarking on the Automation Adventure'
+type: workshop
+description: >-
+  A full-day workshop for beginners in test automation, held at the 99x Auditorium
+  in Colombo.
+details:
+  - Seats were limited, and tickets were priced at LKR 6,000.
+startDate: 2024-11-30
+startTime: '09:00'
+endTime: '17:00'
+format: in-person
+venue: 99x Auditorium, 349 Lee Hedges Tower, 11th floor, Colombo 03
+registrationStatus: closed
+# People who presented, as printed on the event poster. Use `speakers:` instead
+# for people who have a page in the Quality Week speakers directory.
+presenters:
+  - name: Ruwanthi Soysa
+    jobTitle: Architect – Test Automation
+  - name: Srikantharuban Mailvaganam
+    jobTitle: Senior QA Lead
+  - name: Roshanth Sivapalasundaram
+    jobTitle: Associate QA Lead
+  - name: Ishara Chaminda
+    jobTitle: Associate QA Lead

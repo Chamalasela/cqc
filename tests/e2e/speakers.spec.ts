@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { visibleItems } from './helpers';
 
-const TOTAL = 26;
+const TOTAL = 45;
 
 test.describe('speakers directory', () => {
   test.beforeEach(async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe('speakers directory', () => {
 
   test('searches by organization and by subject', async ({ page }) => {
     await page.getByRole('searchbox', { name: 'Search' }).fill('99x');
-    await expect(visibleItems(page)).toHaveCount(3);
+    await expect(visibleItems(page)).toHaveCount(12);
 
     await page.getByRole('searchbox', { name: 'Search' }).fill('playwright');
     await expect(visibleItems(page).getByRole('heading')).toHaveText('Chatura Bashika');
@@ -37,7 +37,12 @@ test.describe('speakers directory', () => {
     await page.getByLabel('Conference year').selectOption('2025');
     await expect(visibleItems(page)).toHaveCount(14);
     await page.getByLabel('Conference year').selectOption('2026');
-    await expect(visibleItems(page)).toHaveCount(14);
+    await expect(visibleItems(page)).toHaveCount(15);
+    for (const year of ['2022', '2021']) {
+      await page.getByLabel('Conference year').selectOption(year);
+      await expect(visibleItems(page)).toHaveCount(10);
+    }
+    await page.getByLabel('Conference year').selectOption('2026');
     // Returning speakers appear under both years.
     await expect(visibleItems(page).getByRole('heading', { name: 'Gil Zilberfeld' })).toBeVisible();
     await expect(visibleItems(page).getByRole('heading', { name: 'Júlio de Lima' })).toBeVisible();
@@ -106,10 +111,25 @@ test.describe('speaker profile', () => {
   test('hides optional details that are not available', async ({ page }) => {
     await page.goto('/speakers/deep-barot');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deep Barot');
-    await expect(page.locator('[data-speaker-role]')).toHaveCount(0);
+    // Every speaker now has a published title, so the role line is checked for content;
+    // the biography and LinkedIn link are still absent and must stay hidden.
+    await expect(page.locator('[data-speaker-role]')).toContainText('CEO, ContextAI (as of 2026)');
     await expect(page.locator('#bio')).toHaveCount(0);
     await expect(page.getByRole('link', { name: /LinkedIn profile/ })).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText(/undefined|null/);
+  });
+
+  test('lists every year a returning speaker took part, with the title held each year', async ({
+    page,
+  }) => {
+    await page.goto('/speakers/mihiri-lekamge');
+    const history = page.locator('[data-speaker-history] > li');
+    await expect(history).toHaveCount(2);
+    await expect(history.nth(0)).toContainText('2025');
+    await expect(history.nth(0)).toContainText('Associate QA Architect, 99x');
+    await expect(history.nth(1)).toContainText('2021');
+    await expect(history.nth(1)).toContainText('Privacy Assurance');
+    await expect(history.nth(1)).toContainText('Senior QA Lead, 99x');
   });
 
   test('is reachable from the directory', async ({ page }) => {

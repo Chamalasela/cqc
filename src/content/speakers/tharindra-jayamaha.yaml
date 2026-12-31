@@ -1,0 +1,9 @@
+name: 'Tharindra Jayamaha'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2021
+    jobTitle: 'QA Architect'
+    organization: '99x'
+    sessionTitle: 'Product Quality and Its Role in Building a Winning Product'
+    topics:
+      - quality-engineering

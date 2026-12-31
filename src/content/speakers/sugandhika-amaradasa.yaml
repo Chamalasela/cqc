@@ -1,0 +1,9 @@
+name: 'Sugandhika Amaradasa'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Senior Lead – Performance Engineering'
+    organization: '99x'
+    sessionTitle: 'Performance Testing Through Real User Scenarios'
+    topics:
+      - performance-engineering

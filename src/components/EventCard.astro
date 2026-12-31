@@ -6,6 +6,8 @@ import { formatDateRange } from '../lib/dates';
 import {
   EVENT_FORMAT_LABELS,
   EVENT_TYPE_LABELS,
+  eventMonthLabel,
+  eventMonthStart,
   isUpcomingEvent,
   type EventEntry,
 } from '../lib/content';
@@ -17,14 +19,17 @@ interface Props {
 const { event, headingLevel: Heading = 'h3' } = Astro.props;
 const { title, type, description, startDate, endDate, format, venue } = event.data;
 const upcoming = isUpcomingEvent(event);
+const monthStart = eventMonthStart(event);
+const monthLabel = eventMonthLabel(event);
+const year = (startDate ?? monthStart)?.getUTCFullYear();
 const where = [format && EVENT_FORMAT_LABELS[format], venue].filter(Boolean).join(' · ');
 ---
 
 <article class="group relative grid h-full gap-6 rounded-md border border-line bg-white p-6 transition-colors hover:border-brand sm:grid-cols-[10rem_1fr] sm:p-8">
   <div class="font-display">
-    {startDate ? (
+    {year ? (
       <>
-        <p class="text-5xl leading-none font-semibold text-night">{startDate.getUTCFullYear()}</p>
+        <p class="text-5xl leading-none font-semibold text-night">{year}</p>
         <p class="mt-2 text-sm font-medium text-brand-ink">
           {upcoming ? 'Upcoming' : 'Past event'}
         </p>
@@ -49,7 +54,7 @@ const where = [format && EVENT_FORMAT_LABELS[format], venue].filter(Boolean).joi
     <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
       <li class="inline-flex items-center gap-2">
         <CalendarDays class="h-4 w-4 text-brand-ink" aria-hidden="true" />
-        {startDate ? formatDateRange(startDate, endDate) : 'Dates to be announced'}
+        {startDate ? formatDateRange(startDate, endDate) : (monthLabel ?? 'Dates to be announced')}
       </li>
       {where && (
         <li class="inline-flex items-center gap-2">

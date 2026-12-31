@@ -8,8 +8,10 @@ Do this **after** the pull request that adds this file is merged, so the rules d
 
 The rules are split into two rulesets, because GitHub does not let anyone approve their own pull request:
 
-- **Protect main** applies to everyone, maintainers included: changes arrive by pull request, CI must pass, squash-merge only.
-- **Require maintainer review** adds one approval from a code owner. Repository admins are on its bypass list, so a maintainer can merge their own pull request without waiting for a second person, while every contributor's pull request needs a maintainer's approval. CI is in the first ruleset, so nobody bypasses it.
+- **Protect main** applies to everyone, maintainers included, with no bypass: CI must pass, and the branch cannot be deleted or force-pushed.
+- **Require maintainer review** requires a pull request, squash-merged, with one approval from a code owner. Repository admins are on its bypass list "for pull requests only", so a maintainer still has to open a pull request but can merge their own without waiting for a second person, while every contributor's pull request needs a maintainer's approval. CI is in the first ruleset, so nobody bypasses it.
+
+Keep the pull request rule out of **Protect main**. It was there at first, and because that ruleset has no bypass, it stopped the maintainer from merging their own pull requests (the merge stayed blocked on "review required"). Removing it fixed that.
 
 GitHub → Settings → Rules → Rulesets → New branch ruleset, twice:
 
@@ -17,13 +19,12 @@ GitHub → Settings → Rules → Rulesets → New branch ruleset, twice:
 
 - Restrict deletions: on.
 - Block force pushes: on.
-- Require a pull request before merging: on, with 0 required approvals, "Require conversation resolution" on, and **Squash** as the only allowed merge method.
 - Require status checks to pass: on. Add the check **Lint, type-check, build and test**, and tick "Require branches to be up to date before merging".
 
 **Ruleset 2 — Require maintainer review.** Enforcement: Active. Target: the default branch.
 
 - Bypass list: add the **Repository admin** role, set to "For pull requests only".
-- Require a pull request before merging: on, with **1** required approval, "Dismiss stale pull request approvals when new commits are pushed" on, and "Require review from Code Owners" on.
+- Require a pull request before merging: on, with **1** required approval, "Dismiss stale pull request approvals when new commits are pushed" on, "Require review from Code Owners" on, "Require conversation resolution" on, and **Squash** as the only allowed merge method.
 
 The same thing from the command line (GitHub CLI, run by a repository admin):
 
@@ -37,17 +38,6 @@ gh api -X POST repos/Chamalasela/cqc/rulesets --input - <<'JSON'
   "rules": [
     { "type": "deletion" },
     { "type": "non_fast_forward" },
-    {
-      "type": "pull_request",
-      "parameters": {
-        "required_approving_review_count": 0,
-        "dismiss_stale_reviews_on_push": false,
-        "require_code_owner_review": false,
-        "require_last_push_approval": false,
-        "required_review_thread_resolution": true,
-        "allowed_merge_methods": ["squash"]
-      }
-    },
     {
       "type": "required_status_checks",
       "parameters": {
@@ -82,6 +72,10 @@ gh api -X POST repos/Chamalasela/cqc/rulesets --input - <<'JSON'
 }
 JSON
 ```
+
+When you merge your own pull request, GitHub shows a checkbox to merge without waiting for the requirements (bypass rules); tick it, then squash and merge.
+
+An older ruleset named `master` (from 2024) also follows the default branch. It overlaps with these two and can be deleted.
 
 `actor_id` 5 is GitHub's built-in Repository admin role. Co-maintainers who should merge their own work need the Admin role; reviewers with Write or Maintain can approve other people's pull requests once they are listed in `CODEOWNERS`, but their own pull requests need an approval from another code owner.
 
