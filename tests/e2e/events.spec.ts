@@ -85,6 +85,28 @@ test.describe('events listing', () => {
   });
 });
 
+test.describe('home page — coming up', () => {
+  test('lists the leadership dialogue until it has taken place, then hides the section', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const section = page.locator('#coming-up');
+    if (!DIALOGUE.isUpcoming) {
+      await expect(section).toHaveCount(0);
+      return;
+    }
+    const cards = section.locator('[data-coming-up] > li');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.getByRole('heading', { name: DIALOGUE.title })).toBeVisible();
+    await expect(cards).toContainText('28 January 2027');
+    // Quality Week 2027 has no date yet and its own section, so it is not repeated here.
+    await expect(section).not.toContainText('Quality Week 2027');
+
+    await cards.getByRole('link', { name: DIALOGUE.title }).click();
+    await expect(page).toHaveURL(new RegExp('/events/' + DIALOGUE.slug + '/?$'));
+  });
+});
+
 test.describe('event detail — registration visibility', () => {
   test('an upcoming event without an approved link shows status but no register button', async ({
     page,

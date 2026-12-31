@@ -13,8 +13,10 @@ import SpeakerCard from '../components/SpeakerCard.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import PartnerBlock from '../components/PartnerBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EventCard from '../components/EventCard.astro';
 import {
   getEditions,
+  getEvents,
   getFeaturedEdition,
   getPartners,
   getResources,
@@ -30,6 +32,9 @@ const site = await getSite();
 const featured = await getFeaturedEdition();
 const featuredHref = `/quality-week/${featured.data.year}`;
 const topics = await getTopics();
+// Dated upcoming events other than Quality Week, which has its own section below.
+// An event drops out by itself when the site is rebuilt after its date.
+const comingUp = (await getEvents()).upcoming.filter((e) => e.data.startDate && !e.data.edition);
 const editions = await getEditions();
 const latestCompleted = editions.find((e) => e.data.stage === 'completed');
 
@@ -181,6 +186,24 @@ const origin = Astro.site!.origin;
       </dl>
     </div>
   </section>
+
+  <!-- Coming up: hidden when there is nothing dated ahead -->
+  {comingUp.length > 0 && (
+    <Section tone="white" id="coming-up" eyebrow="Coming up" title="Next on the calendar.">
+      <ul class="grid gap-5" data-coming-up>
+        {comingUp.map((event) => (
+          <li>
+            <EventCard event={event} headingLevel="h3" />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8">
+        <a href="/events" class="btn btn-outline-dark">
+          All events <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </p>
+    </Section>
+  )}
 
   <!-- Featured event -->
   <section
