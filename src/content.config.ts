@@ -286,6 +286,8 @@ const site = defineCollection({
     tagline: z.string(),
     description: z.string(),
     foundedYear: z.number().int(),
+    /** The year of the first Quality Week. */
+    qualityWeekSince: z.number().int(),
     location: z.string(),
     email: z.email(),
     /** The edition promoted in the header CTA and on the homepage. */
@@ -298,6 +300,14 @@ const site = defineCollection({
     /** Where official announcements are published. */
     announcementsUrl: httpsUrl,
     impact: z.array(z.object({ value: z.string(), label: z.string(), source: z.string() })),
+    /** About page timeline, oldest first. Only organizer-confirmed milestones. */
+    milestones: z.array(
+      z.object({
+        when: z.string(),
+        text: z.string(),
+        href: z.string().startsWith('/').optional(),
+      }),
+    ),
   }),
 });
 

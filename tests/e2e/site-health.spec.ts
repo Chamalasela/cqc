@@ -143,7 +143,20 @@ test('no fabricated statistics appear anywhere', async ({ page }, testInfo) => {
 
   for (const route of routes) {
     await page.goto(route);
-    const text = await page.locator('body').innerText();
+    let text = await page.locator('body').innerText();
+
+    // The one place figures are allowed: the homepage milestones block. Every figure
+    // there comes from src/content/site/config.yaml, where a source is mandatory and
+    // is recorded in SOURCES.md. It is cut out here; the rest of the page is checked.
+    const sourced = page.locator('[data-impact]');
+    if (route === '/') {
+      const block = await sourced.innerText();
+      expect(text, 'the milestones block should be part of the page text').toContain(block);
+      text = text.replace(block, '');
+    } else {
+      await expect(sourced, `${route} must not show a figures block`).toHaveCount(0);
+    }
+
     for (const pattern of forbidden) {
       expect(text.match(pattern)?.[0], `${route} contains an unverified claim`).toBeUndefined();
     }
