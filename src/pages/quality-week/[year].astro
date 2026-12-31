@@ -397,6 +397,9 @@ const schema = eventSchema(
             </p>
             <div>
               <h3 class="text-xl font-semibold">{session.data.title}</h3>
+              {session.data.description && (
+                <p class="mt-1 text-ink-soft">{session.data.description}</p>
+              )}
               {session.data.startTime && (
                 <p class="mt-1 text-sm text-ink-soft">
                   {formatTimeRange(session.data.startTime, session.data.endTime)},{' '}

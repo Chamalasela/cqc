@@ -1,0 +1,9 @@
+name: 'Oshadi Wattuhewa'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2021
+    jobTitle: 'Associate UX Lead'
+    organization: '99x'
+    sessionTitle: 'Requirement Elicitation Using Service Blueprints and Journey Maps'
+    topics:
+      - quality-engineering

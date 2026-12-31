@@ -28,6 +28,14 @@ test.describe('contact information', () => {
     );
   });
 
+  test('the footer says the site is made with love for the QA community', async ({ page }) => {
+    await page.goto('/');
+    const line = page.getByRole('contentinfo').locator('[data-made-with]');
+    // The heart is decorative; screen readers get the word instead.
+    await expect(line).toHaveText(/Made with\s*love\s*for the QA community/);
+    await expect(line.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   test('the email is available in the footer of every main page', async ({ page }) => {
     for (const path of ['/', '/about', '/quality-week/2027', '/events', '/speakers']) {
       await page.goto(path);

@@ -89,7 +89,12 @@ export async function getSessions(year?: number): Promise<Session[]> {
   const all = await getCollection('sessions');
   return all
     .filter((s) => year === undefined || s.data.year === year)
-    .sort((a, b) => a.data.year - b.data.year || (a.data.day ?? 0) - (b.data.day ?? 0));
+    .sort(
+      (a, b) =>
+        a.data.year - b.data.year ||
+        (a.data.day ?? 0) - (b.data.day ?? 0) ||
+        (a.data.startTime ?? '').localeCompare(b.data.startTime ?? ''),
+    );
 }
 
 export async function getResources(): Promise<Resource[]> {
@@ -104,16 +109,37 @@ export async function getPartners(): Promise<Partner[]> {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** An event is upcoming until the end of its last day (or per its `upcoming` flag when undated). */
+/** First day of the month for an event that records only `month` (YYYY-MM). */
+export function eventMonthStart(event: EventEntry): Date | undefined {
+  return event.data.month ? new Date(`${event.data.month}-01T00:00:00Z`) : undefined;
+}
+
+/** "December 2018" for an event that records only its month. */
+export function eventMonthLabel(event: EventEntry): string | undefined {
+  const start = eventMonthStart(event);
+  return start?.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+/**
+ * An event is upcoming until the end of its last day. One that records only a
+ * month is upcoming until that month is over. With no date at all, the
+ * `upcoming` flag decides.
+ */
 export function isUpcomingEvent(event: EventEntry, now: Date = new Date()): boolean {
   const last = event.data.endDate ?? event.data.startDate;
-  if (!last) return event.data.upcoming ?? false;
-  return last.getTime() + DAY > now.getTime();
+  if (last) return last.getTime() + DAY > now.getTime();
+  const month = eventMonthStart(event);
+  if (month) {
+    const nextMonth = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1);
+    return nextMonth > now.getTime();
+  }
+  return event.data.upcoming ?? false;
 }
 
 export async function getEvents(): Promise<{ upcoming: EventEntry[]; past: EventEntry[] }> {
   const all = await getCollection('events');
-  const time = (e: EventEntry) => e.data.startDate?.getTime() ?? Number.MAX_SAFE_INTEGER;
+  const time = (e: EventEntry) =>
+    (e.data.startDate ?? eventMonthStart(e))?.getTime() ?? Number.MAX_SAFE_INTEGER;
   return {
     upcoming: all.filter((e) => isUpcomingEvent(e)).sort((a, b) => time(a) - time(b)),
     past: all.filter((e) => !isUpcomingEvent(e)).sort((a, b) => time(b) - time(a)),
@@ -127,6 +153,7 @@ export const EVENT_TYPE_LABELS = {
   workshop: 'Workshop',
   meetup: 'Community meetup',
   training: 'Technical training',
+  'leadership-forum': 'Leadership forum',
 } as const;
 
 export const EVENT_FORMAT_LABELS = {
@@ -148,4 +175,5 @@ export const REGISTRATION_STATUS_LABELS = {
   open: 'Registration open',
   closed: 'Registration closed',
   'not-required': 'No registration required',
+  'invite-only': 'By invitation only',
 } as const;

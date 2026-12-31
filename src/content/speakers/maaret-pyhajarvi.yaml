@@ -1,0 +1,9 @@
+name: 'Maaret Pyhäjärvi'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2021
+    jobTitle: 'Principal Test Engineer'
+    organization: 'Vaisala'
+    sessionTitle: 'Exploratory Testing — Explained and Experienced'
+    topics:
+      - exploratory-testing
