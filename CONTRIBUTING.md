@@ -51,7 +51,7 @@ This site speaks for a quality engineering community, so it has to be right.
 ## What happens to your pull request
 
 - The **CI** workflow runs type checking, linting, the format check, a production build and the full test suite. It must pass before a merge.
-- A **maintainer reviews** it. Content changes are checked against their source; code changes are checked for accessibility and tests.
+- A **maintainer reviews and approves** it; one approval is required before a merge. Content changes are checked against their source; code changes are checked for accessibility and tests.
 - Pull requests are **squash-merged**, so your change lands as a single commit.
 - After the merge, the team preview at <https://chamalasela.github.io/cqc/> updates within a few minutes.
 
