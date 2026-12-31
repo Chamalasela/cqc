@@ -127,6 +127,7 @@ export const EVENT_TYPE_LABELS = {
   workshop: 'Workshop',
   meetup: 'Community meetup',
   training: 'Technical training',
+  'leadership-forum': 'Leadership forum',
 } as const;
 
 export const EVENT_FORMAT_LABELS = {
@@ -148,4 +149,5 @@ export const REGISTRATION_STATUS_LABELS = {
   open: 'Registration open',
   closed: 'Registration closed',
   'not-required': 'No registration required',
+  'invite-only': 'By invitation only',
 } as const;

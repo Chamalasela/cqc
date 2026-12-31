@@ -38,6 +38,12 @@ The Daily News article is listed under press coverage because the brief names it
 | Logo and colour palette                                                                                                                                                                                                                                                                                       | Logo image supplied by the site owner, 30 December 2026; colours sampled from it        |
 | "Values" on the About page                                                                                                                                                                                                                                                                                    | Editorial summary of the purpose statements; see CONTENT-GAPS.md                        |
 
+## Other events
+
+| Fact                                                                                                                                                                                | Source                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| QA Beyond Today: A Leadership Dialogue — title, theme, tagline, invitation-only audience of senior quality leaders, C-level speakers, 28 January 2027, 5:00 PM to 6:20 PM, 99x Cafe | ORG (supplied by the site owner, 31 December 2026) |
+
 ## Quality Week 2027
 
 | Fact                                                                                                                                                           | Source                                                        |

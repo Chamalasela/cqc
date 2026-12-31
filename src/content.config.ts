@@ -46,6 +46,7 @@ export const eventTypes = [
   'workshop',
   'meetup',
   'training',
+  'leadership-forum',
 ] as const;
 export const resourceTypes = [
   'recording',
@@ -210,6 +211,9 @@ const events = defineCollection({
         title: z.string(),
         type: z.enum(eventTypes),
         description: z.string(),
+        /** Optional theme and tagline, shown on the event page as written. */
+        theme: z.string().optional(),
+        tagline: z.string().optional(),
         details: z.array(z.string()).default([]),
         /** First day (and last day for multi-day events). Leave out until confirmed. */
         startDate: isoDate.optional(),
@@ -222,7 +226,7 @@ const events = defineCollection({
         venue: z.string().optional(),
         speakers: z.array(reference('speakers')).default([]),
         registrationStatus: z
-          .enum(['not-open', 'open', 'closed', 'not-required'])
+          .enum(['not-open', 'open', 'closed', 'not-required', 'invite-only'])
           .default('not-open'),
         registrationUrl: httpsUrl.optional(),
         image: image().optional(),

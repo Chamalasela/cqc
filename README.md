@@ -128,14 +128,14 @@ Create `src/content/events/your-event.yaml`:
 
 ```yaml
 title: Knowledge Sharing Session — Contract Testing
-type: knowledge-sharing # conference | knowledge-sharing | webinar | workshop | meetup | training
+type: knowledge-sharing # conference | knowledge-sharing | webinar | workshop | meetup | training | leadership-forum
 description: One or two sentences shown on cards and the event page.
 startDate: 2027-05-14
 startTime: '18:00' # 24-hour, in the event timezone (default Asia/Colombo)
 endTime: '20:00'
 format: online # online | in-person | hybrid
 venue: Zoom # optional
-registrationStatus: open # not-open | open | closed | not-required
+registrationStatus: open # not-open | open | closed | not-required | invite-only
 registrationUrl: https://example.com/register # required when status is "open"
 speakers: [jane-perera] # file names from src/content/speakers/
 ```

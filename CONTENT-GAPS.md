@@ -45,6 +45,8 @@ Information that needs confirmation, approval or assets from the Colombo Quality
 30. **Other resources**: slides, articles, tutorials and workshop materials. The library has recordings only.
 31. **Other sessions.** The list of knowledge sharing sessions and other non-Quality-Week events (title, date, time, format, speakers, recording links). The "Knowledge sharing session" event type is ready for them.
 
+    For **QA Beyond Today: A Leadership Dialogue** (28 January 2027): the speakers' names, with their agreement, are not yet supplied, so none are shown. "99x Cafe" is shown as the venue without an address. "AI-DLC" in the tagline is not explained on the page.
+
     The organizers count 23 sessions and 21 international speakers in total, and the timeline names four early sessions (CodeSpecJS, HEX, SANA Commerce, Gapstars). None of these has an event page yet. "HEX" and the nature of the "internal collaboration" are shown as supplied; please confirm the wording.
 
 32. **Application forms** for speakers, volunteers and partners. Until they exist, the Get Involved page uses email links.

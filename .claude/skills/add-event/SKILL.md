@@ -10,7 +10,8 @@ Events are YAML files in `src/content/events/`. The file name becomes the URL (`
 ## Before writing anything, get these from the contributor
 
 - Title and a one or two sentence description.
-- Type: `conference`, `knowledge-sharing`, `webinar`, `workshop`, `meetup` or `training`.
+- Type: `conference`, `knowledge-sharing`, `webinar`, `workshop`, `meetup`, `training` or `leadership-forum`.
+- Theme and tagline, if the event has them (`theme:`, `tagline:`; both optional).
 - Date (and end date for multi-day events), start and end time. Times are Sri Lanka time unless told otherwise.
 - Format: `online`, `in-person` or `hybrid`, and the venue or platform if public.
 - Speakers, if any, and whether each already has a file in `src/content/speakers/`.
@@ -33,7 +34,7 @@ Never invent a date, time, venue or link. If the date is not confirmed, leave th
    endTime: '19:30'
    format: online
    venue: Microsoft Teams # optional
-   registrationStatus: open # not-open | open | closed | not-required
+   registrationStatus: open # not-open | open | closed | not-required | invite-only
    registrationUrl: https://example.com/register # required when status is "open"
    speakers: [jane-perera] # optional
    resources: [contract-testing-recording] # optional, file names from src/content/resources/
