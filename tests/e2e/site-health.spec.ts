@@ -165,6 +165,8 @@ test('no fabricated statistics appear anywhere', async ({ page }, testInfo) => {
 
 test('page titles and descriptions are unique', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'metadata does not depend on viewport');
+  // Visits every page, like the two crawls above, so it needs the same time allowance.
+  test.setTimeout(120_000);
   const titles = new Map<string, string>();
   const descriptions = new Map<string, string>();
   for (const route of routes) {
