@@ -19,7 +19,9 @@ Events are YAML files in `src/content/events/`. The file name becomes the URL (`
 - Recording or slides links for past events.
 - Where the information comes from.
 
-Never invent a date, time, venue or link. If the date is not confirmed, leave the date fields out and set `upcoming: true`.
+Never invent a date, time, venue or link. If the date is not confirmed, leave the date fields out and set `upcoming: true`. For a past event whose exact day is not recorded, give `month: '2018-12'` instead of `startDate`.
+
+For presenters who are not Quality Week speakers, list them under `presenters:` (`name`, optional `jobTitle` and `organization`) instead of creating speaker files.
 
 ## Steps
 

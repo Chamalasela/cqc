@@ -1,0 +1,9 @@
+name: 'Conor Fitzgerald'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Engineering Manager'
+    organization: 'FWI Poppulo'
+    sessionTitle: '10 Testing Myths in an Age of Misinformation'
+    topics:
+      - quality-engineering

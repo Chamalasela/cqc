@@ -1,0 +1,9 @@
+name: 'Huib Schoots'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Coach, Consultant, Trainer'
+    organization: 'Quality Accelerator'
+    sessionTitle: 'Testing in Modern Times: A Story About Quality and Value'
+    topics:
+      - quality-engineering

@@ -19,6 +19,7 @@
   --color-ink: #0b1437; /* body text */
   --color-ink-soft: #485273; /* secondary text on light */
   --color-line: #d6deee; /* hairlines on light */
+  --color-heart: #ff4d6d; /* the footer heart only */
 
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;

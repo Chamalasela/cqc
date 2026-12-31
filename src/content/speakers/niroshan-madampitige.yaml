@@ -1,0 +1,9 @@
+name: 'Niroshan Madampitige'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Head of Projects, Vetstoria, and Co-Founder'
+    organization: 'International OKRs Alliance'
+    sessionTitle: 'Siloed Testing to Agile Testing'
+    topics:
+      - test-strategy

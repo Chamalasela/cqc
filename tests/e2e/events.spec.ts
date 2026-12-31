@@ -9,7 +9,7 @@ const DIALOGUE = {
   isUpcoming: Date.now() < Date.UTC(2027, 0, 28, 12, 50),
 };
 const UPCOMING = DIALOGUE.isUpcoming ? 2 : 1;
-const TOTAL = 5;
+const TOTAL = 10;
 
 test.describe('events listing', () => {
   test.beforeEach(async ({ page }) => {
@@ -21,7 +21,7 @@ test.describe('events listing', () => {
     const past = page.locator('[data-events="past"]');
     await expect(upcoming.getByRole('heading', { name: 'Quality Week 2027' })).toBeVisible();
     await expect(upcoming).toContainText('Dates to be announced');
-    for (const year of [2026, 2025, 2023]) {
+    for (const year of [2026, 2025, 2023, 2022, 2021]) {
       await expect(past.getByRole('heading', { name: `Quality Week ${year}` })).toBeVisible();
     }
     await expect(past.getByRole('heading', { name: 'Quality Week 2027' })).toHaveCount(0);
@@ -47,13 +47,16 @@ test.describe('events listing', () => {
 
   test('filters by event type and shows an empty state when nothing matches', async ({ page }) => {
     await page.getByLabel('Event type').selectOption('conference');
-    await expect(visibleItems(page)).toHaveCount(4);
+    await expect(visibleItems(page)).toHaveCount(6);
     await expect(page.locator('[data-filter-empty]')).toBeHidden();
 
     await page.getByLabel('Event type').selectOption('leadership-forum');
     await expect(visibleItems(page)).toHaveCount(1);
 
     await page.getByLabel('Event type').selectOption('workshop');
+    await expect(visibleItems(page)).toHaveCount(1);
+
+    await page.getByLabel('Event type').selectOption('webinar');
     await expect(visibleItems(page)).toHaveCount(0);
     const empty = page.locator('[data-filter-empty]');
     await expect(empty).toBeVisible();
@@ -82,6 +85,68 @@ test.describe('events listing', () => {
     await page.getByRole('link', { name: 'Quality Week 2026' }).first().click();
     await expect(page).toHaveURL(/\/events\/quality-week-2026\/?$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Quality Week 2026');
+  });
+});
+
+test.describe('past community events', () => {
+  test('the 2024 automation workshop shows its date, venue and the four presenters', async ({
+    page,
+  }) => {
+    await page.goto('/events/from-scripts-to-success-automation-workshop');
+    const facts = page.locator('[data-event-facts]');
+    await expect(facts).toContainText('30 November 2024');
+    await expect(facts).toContainText('9:00 AM – 5:00 PM');
+    await expect(facts).toContainText('99x Auditorium');
+    await expect(page.locator('[data-registration-status]')).toHaveText('This event has ended');
+
+    const presenters = page.locator('[data-presenters] > li');
+    await expect(presenters).toHaveCount(4);
+    await expect(presenters.nth(0)).toContainText('Ruwanthi Soysa');
+    await expect(presenters.nth(0)).toContainText('Architect – Test Automation');
+    await expect(page.locator('main')).not.toContainText(/undefined|null/);
+  });
+
+  for (const event of [
+    { slug: 'for-a-few-bugs-more', title: 'For a Few Bugs More', month: 'December 2018' },
+    {
+      slug: 'introduction-to-codespecjs',
+      title: 'Introduction to CodeSpecJS',
+      month: 'September 2017',
+    },
+  ]) {
+    test(`${event.title} shows only its month, a photo with alt text and no calendar file`, async ({
+      page,
+      request,
+    }) => {
+      await page.goto(`/events/${event.slug}`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(event.title);
+      await expect(page.locator('[data-event-facts]')).toContainText(event.month);
+      await expect(page.locator('[data-event-facts]')).not.toContainText('To be announced');
+      await expect(page.locator('[data-registration-status]')).toHaveText('This event has ended');
+      await expect(page.locator('#details img')).toHaveAttribute('alt', /.{20,}/);
+      await expect(page.locator('[data-ics]')).toHaveCount(0);
+      expect((await request.get(`/events/${event.slug}.ics`)).status()).toBe(404);
+
+      // Listed as a past event, under its month.
+      await page.goto('/events');
+      const card = page.locator('[data-events="past"] [data-filter-item]', {
+        hasText: event.title,
+      });
+      await expect(card).toContainText(event.month);
+      await expect(card).toContainText('Past event');
+    });
+  }
+
+  test('the About timeline links to the two earliest events', async ({ page }) => {
+    await page.goto('/about');
+    const timeline = page.locator('[data-timeline]');
+    await expect(
+      timeline.getByRole('link', { name: /Introduction to CodeSpecJS/ }),
+    ).toHaveAttribute('href', '/events/introduction-to-codespecjs');
+    await expect(timeline.getByRole('link', { name: /For a Few Bugs More/ })).toHaveAttribute(
+      'href',
+      '/events/for-a-few-bugs-more',
+    );
   });
 });
 

@@ -1,0 +1,9 @@
+name: 'Sachith Perera'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Technical Project Manager'
+    organization: 'Ascentic'
+    sessionTitle: 'Quality Approach for MVP Development'
+    topics:
+      - test-strategy

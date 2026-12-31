@@ -1,0 +1,8 @@
+name: 'Dhanushka Ranganath'
+# Titles and organizations are recorded per year, as published at the time.
+appearances:
+  - year: 2022
+    jobTitle: 'Principal Consultant'
+    sessionTitle: 'Transforming Test Organizations — Building Right-Fit Teams'
+    topics:
+      - test-strategy

@@ -143,6 +143,8 @@ speakers: [jane-perera] # file names from src/content/speakers/
 - Events move from "Upcoming" to "Past" on the first build after their last day. See [Keeping dates fresh](#keeping-dates-fresh).
 - Every event with a `startDate` gets a "Download calendar file" button automatically.
 - If the date is not confirmed, leave the date fields out and add `upcoming: true`.
+- For a past event whose exact day is not recorded, give `month: '2018-12'` instead of `startDate`. The page shows "December 2018" and offers no calendar file.
+- `presenters:` lists people who presented but have no page in the speakers directory (`name`, optional `jobTitle` and `organization`). The directory is for Quality Week speakers; use `speakers:` for those.
 - Optional: `image` + `imageAlt` (put the file in `src/assets/events/`), `agenda`, `resources`, `details`, `edition`.
 
 ### Update a registration link

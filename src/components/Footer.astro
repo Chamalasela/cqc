@@ -1,6 +1,7 @@
 ---
 import Mail from '@lucide/astro/icons/mail';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Heart from '@lucide/astro/icons/heart';
 import Wordmark from './Wordmark.astro';
 import { NAV_ITEMS } from '../lib/nav';
 import { getEditions, getPartners, getSite } from '../lib/content';
@@ -95,6 +96,12 @@ const year = new Date().getFullYear();
     <div class="container-page flex flex-col gap-2 py-6 text-sm text-haze sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {year} {site.name}
+      </p>
+      <p class="inline-flex items-center gap-1.5" data-made-with>
+        Made with
+        <Heart class="h-4 w-4 fill-heart text-heart" aria-hidden="true" />
+        <span class="sr-only">love</span>
+        for the QA community
       </p>
       {strategic.length > 0 && (
         <p>

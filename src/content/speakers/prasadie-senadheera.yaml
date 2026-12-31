@@ -1,6 +1,12 @@
 name: 'Prasadie Senadheera'
 # Titles and organizations are recorded per year, as published at the time.
 appearances:
+  - year: 2022
+    jobTitle: 'Associate QA Architect'
+    organization: '99x'
+    sessionTitle: 'Testing in DevOps'
+    topics:
+      - continuous-testing
   - year: 2025
     jobTitle: 'Manager – Process and Compliance'
     subject: 'Privacy by design and by default'
