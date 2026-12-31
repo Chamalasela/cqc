@@ -1,5 +1,10 @@
 name: CI
 
+# Runs on every pull request, including from forks. It needs no secrets, so fork
+# pull requests are safe to run. This is the required check for merging to main.
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -19,11 +24,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so the sources reminder can compare with the base branch
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+
+      - name: Remind about SOURCES.md (warning only)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-sources.mjs "origin/${{ github.base_ref }}"
 
       - name: Install dependencies
         run: npm ci
