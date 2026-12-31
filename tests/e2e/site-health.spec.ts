@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { allRoutes, expectNoHorizontalScroll } from './helpers';
+import { RESPONSIVE, allRoutes, expectNoHorizontalScroll, pageTags } from './helpers';
 
 const routes = allRoutes();
 
 test.describe('every page', () => {
   for (const route of routes) {
-    test(`${route} renders cleanly`, async ({ page }) => {
+    test(`${route} renders cleanly`, { tag: pageTags(route, routes) }, async ({ page }) => {
       const consoleErrors: string[] = [];
       page.on('console', (message) => {
         if (message.type() === 'error') consoleErrors.push(message.text());
@@ -101,6 +101,19 @@ test.describe('every page', () => {
   }
 });
 
+// Not every page gets the full check at tablet and mobile sizes, so this visits all of
+// them for the one fault that content can cause there: text too wide for the screen.
+test('no page scrolls horizontally', { tag: RESPONSIVE }, async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const route of routes) {
+    await page.goto(route);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `${route} should not scroll horizontally`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('no broken internal links anywhere on the site', async ({ page, request }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'link targets do not depend on viewport');
   test.setTimeout(120_000);
@@ -165,6 +178,8 @@ test('no fabricated statistics appear anywhere', async ({ page }, testInfo) => {
 
 test('page titles and descriptions are unique', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'metadata does not depend on viewport');
+  // Visits every page, like the two crawls above, so it needs the same time allowance.
+  test.setTimeout(120_000);
   const titles = new Map<string, string>();
   const descriptions = new Map<string, string>();
   for (const route of routes) {

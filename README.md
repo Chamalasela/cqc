@@ -249,7 +249,7 @@ Headings use Space Grotesk and body text uses Inter. Both are self-hosted throug
 
 ## Quality checks
 
-`npm test` runs the suite at three viewport sizes (desktop 1440px, tablet 820px, mobile Pixel 7) plus pure-logic unit tests. It covers:
+`npm test` runs the whole suite on desktop (1440px) plus pure-logic unit tests. Tests whose result can change with screen size (navigation, layout, accessibility) are tagged `@responsive` and also run on tablet (820px) and mobile (Pixel 7); content is the same at every size, so content tests run once. Per-page checks run for every page on desktop and for one page per layout on the smaller sizes. It covers:
 
 - Main and mobile navigation, skip link, footer.
 - Every Quality Week edition page, and the rules for each lifecycle stage (registration, prices in LKR/USD, countdown, speaker call).
